@@ -13,7 +13,7 @@ export default async function robots(): Promise<MetadataRoute.Robots> {
   const blocked = [...(seo.aiCrawlers.search ? [] : AI_SEARCH), ...(seo.aiCrawlers.training ? [] : AI_TRAINING)];
   return {
     rules: [
-      { userAgent: "*", allow: "/", disallow: ["/admin", "/studio"] },
+      { userAgent: "*", allow: "/", disallow: ["/admin", "/studio", "/design-options"] },
       ...(blocked.length ? [{ userAgent: blocked, disallow: "/" }] : []),
     ],
     sitemap: `${site.url}/sitemap.xml`,
