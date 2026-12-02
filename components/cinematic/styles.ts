@@ -1,6 +1,6 @@
 import "./cinematic.css";
 
-// Class names for the cinematic preview. Plain prefixed CSS, because this
+// Class names for the cinematic site components. Plain prefixed CSS, because this
 // project compiles *.css files without CSS Modules.
 const s = {
   arrowDisc: "cine-arrowDisc",

@@ -2,19 +2,11 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowRight, Menu, X } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import s from "./styles";
 import { clamp, motionOn, onScrollFrame, pinProgress } from "./scroll";
 
-const nav = [
-  { href: "/services", label: "Services" },
-  { href: "/industries", label: "Industries" },
-  { href: "/work", label: "Work" },
-  { href: "/insights", label: "Insights" },
-  { href: "/careers", label: "Careers" },
-  { href: "/about", label: "About" },
-];
 
 /** Page-wide effects: entry reveals, card spotlights, dark overscroll.
  *  Re-scans on every page change, because it lives in the shared site chrome. */
@@ -56,80 +48,6 @@ export function CinematicMotion() {
     };
   }, [pathname]);
   return null;
-}
-
-export function CinematicHeader({ wordmark }: { wordmark: string }) {
-  const ref = useRef<HTMLElement>(null);
-  const [open, setOpen] = useState(false);
-
-  useEffect(() => {
-    let lastY = window.scrollY;
-    return onScrollFrame(() => {
-      const el = ref.current;
-      if (!el) return;
-      const y = window.scrollY;
-      el.dataset.solid = String(y > 40);
-      if (Math.abs(y - lastY) > 6) {
-        el.dataset.hidden = String(y > lastY && y > 600);
-        lastY = y;
-      }
-    });
-  }, []);
-
-  useEffect(() => {
-    if (!open) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [open]);
-
-  return (
-    <>
-      <header ref={ref} className={s.header} data-solid={open ? "true" : undefined}>
-        <div className={`${s.shell} flex h-[72px] items-center justify-between gap-6`}>
-          <Link href="/preview/cinematic" className={s.wordmark} aria-label={`${wordmark} home`}>
-            {wordmark}
-          </Link>
-          <nav aria-label="Main" className="hidden items-center gap-8 text-[0.92rem] lg:flex">
-            {nav.map((n) => (
-              <Link key={n.href} href={n.href} className={s.navLink}>
-                {n.label}
-              </Link>
-            ))}
-          </nav>
-          <div className="flex items-center gap-3">
-            <Link href="/contact" className={`${s.btn} hidden sm:inline-flex`}>
-              Contact us <ArrowRight size={16} aria-hidden />
-            </Link>
-            <button
-              type="button"
-              className="grid size-11 place-items-center rounded-full border border-white/20 lg:hidden"
-              aria-expanded={open}
-              aria-controls="cine-menu"
-              aria-label={open ? "Close menu" : "Open menu"}
-              onClick={() => setOpen((v) => !v)}
-            >
-              {open ? <X size={18} aria-hidden /> : <Menu size={18} aria-hidden />}
-            </button>
-          </div>
-        </div>
-      </header>
-      {open && (
-        <div id="cine-menu" className={s.menu}>
-          <nav aria-label="Mobile" className="flex flex-col">
-            {nav.map((n) => (
-              <Link key={n.href} href={n.href} onClick={() => setOpen(false)}>
-                {n.label}
-              </Link>
-            ))}
-          </nav>
-          <Link href="/contact" className={`${s.btn} ${s.btnAccent} mt-auto self-start`}>
-            Contact us <ArrowRight size={16} aria-hidden />
-          </Link>
-        </div>
-      )}
-    </>
-  );
 }
 
 /** Writes pinned-scroll progress (0..1) to a CSS variable on the section. */
