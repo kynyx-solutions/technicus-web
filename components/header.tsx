@@ -18,17 +18,22 @@ const directLinks = [
 ];
 
 /**
- * The logo: the "ti" mark and the name. On the dark site the mark's indigo is
- * shown in white (public/brand/technicus-mark-reversed.png); the original
- * colours are kept for light backgrounds (technicus-mark.png).
+ * The full Technicus Infotech logo: the "ti" mark with the lettering. On the
+ * dark site it uses the reversed version, where only the brand indigo turns
+ * white (public/brand/technicus-logo-reversed.png); the original colours are
+ * in technicus-logo.png for light backgrounds. Source: the client's logo file,
+ * 343x121, so keep it at header and footer sizes.
  */
-export function Logo({ className = "" }: { light?: boolean; className?: string }) {
+export function Logo({ className = "", size = "md" }: { light?: boolean; className?: string; size?: "md" | "lg" }) {
   return (
-    <span className={`${s.wordmark} text-ink ${className}`}>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/brand/technicus-mark-reversed.png" alt="" width={406} height={918} />
-      <span>{site.name}</span>
-    </span>
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src="/brand/technicus-logo-reversed.png"
+      alt={`${site.name} Infotech`}
+      width={343}
+      height={121}
+      className={`${size === "lg" ? "h-14" : "h-10 md:h-11"} w-auto transition-transform duration-500 ease-(--ease-out-expo) hover:scale-[1.03] ${className}`}
+    />
   );
 }
 

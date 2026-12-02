@@ -67,8 +67,8 @@ export async function Footer() {
       <div aria-hidden className="pointer-events-none absolute -top-48 left-1/2 -z-10 h-96 w-[70rem] -translate-x-1/2 rounded-full bg-brand-indigo/40 blur-3xl" />
       <div className="shell grid gap-12 pt-20 pb-12 lg:grid-cols-12">
         <div className="lg:col-span-4">
-          <Link href="/" aria-label={`${site.name} home`}>
-            <Logo />
+          <Link href="/" aria-label={`${site.name} home`} className="inline-block">
+            <Logo size="lg" />
           </Link>
           {/* The brand line, in the colours it carries in the logo. */}
           <p className="mt-6 font-heading text-[1.6rem] leading-tight font-medium tracking-[-0.03em]">
