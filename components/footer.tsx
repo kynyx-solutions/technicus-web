@@ -36,11 +36,11 @@ function Icon({ name }: { name: "linkedin" | "x" | "facebook" | "whatsapp" | "in
 function Column({ title, links }: { title: string; links: { href: string; name: string }[] }) {
   return (
     <div>
-      <h2 className="label-plain mb-5 text-paper/45">{title}</h2>
-      <ul className="space-y-2.5 text-[0.92rem] text-paper/75">
+      <h2 className="label-plain mb-5 text-ink/40">{title}</h2>
+      <ul className="space-y-2.5 text-[0.92rem] text-ink/70">
         {links.map((l) => (
           <li key={l.href}>
-            <Link href={l.href} className="sweep transition-colors hover:text-paper">
+            <Link href={l.href} className="transition-colors hover:text-blue">
               {l.name}
             </Link>
           </li>
@@ -50,7 +50,7 @@ function Column({ title, links }: { title: string; links: { href: string; name: 
   );
 }
 
-/** Ink footer: a large serif sign-off with the address to write to, then the index of the site on hairlines. */
+/** The footer: logo and tagline, the index of the site, and the ways to reach us. */
 export async function Footer() {
   const [contact, articles] = await Promise.all([getContactInfo(), getArticles()]);
   const offices = contact.offices;
@@ -63,48 +63,53 @@ export async function Footer() {
   ].filter((s) => s.href);
 
   return (
-    <footer data-tone="dark" className="bg-navy text-paper">
-      <div className="shell pt-20 md:pt-28">
-        <div className="grid gap-10 md:grid-cols-12">
-          <p className="label text-paper/80 md:col-span-3">Write to us</p>
-          <div className="md:col-span-9">
-            <a href={`mailto:${contact.email}`} className="group inline-block font-serif text-[clamp(2.2rem,6vw,5.2rem)] leading-none tracking-[-0.035em]">
-              <span className="sweep pb-2">{contact.email}</span>
-            </a>
-            <p className="mt-6 text-paper/60">
-              Or call <a href={contact.phoneHref} className="sweep text-paper">{contact.phone}</a>
-            </p>
-          </div>
+    <footer data-tone="dark" className="relative isolate overflow-hidden border-t border-line bg-paper text-ink">
+      <div aria-hidden className="pointer-events-none absolute -top-48 left-1/2 -z-10 h-96 w-[70rem] -translate-x-1/2 rounded-full bg-brand-indigo/40 blur-3xl" />
+      <div className="shell grid gap-12 pt-20 pb-12 lg:grid-cols-12">
+        <div className="lg:col-span-4">
+          <Link href="/" aria-label={`${site.name} home`}>
+            <Logo />
+          </Link>
+          {/* The brand line, in the colours it carries in the logo. */}
+          <p className="mt-6 font-heading text-[1.6rem] leading-tight font-medium tracking-[-0.03em]">
+            <span className="text-brand-red">Empower</span> <span className="text-brand-sky">Your</span> <span className="text-ink">Dreams</span>
+          </p>
+          <p className="mt-4 max-w-sm text-[0.92rem] leading-relaxed text-muted">{site.description}</p>
+          <ul className="mt-6 space-y-2 text-[0.92rem]">
+            <li>
+              <a href={`mailto:${contact.email}`} className="text-ink transition-colors hover:text-blue">
+                {contact.email}
+              </a>
+            </li>
+            <li>
+              <a href={contact.phoneHref} className="text-ink transition-colors hover:text-blue">
+                {contact.phone}
+              </a>
+            </li>
+            {offices.map((o) => (
+              <li key={o.city} className="pt-2 text-muted">
+                <span className="label-plain block text-ink/40">{o.hq ? "Head office" : "Office"}</span>
+                <span className="mt-1 block">{o.lines.join(", ")}</span>
+              </li>
+            ))}
+          </ul>
         </div>
-
-        <div className="mt-20 grid gap-12 border-t border-paper/15 pt-12 md:mt-28 lg:grid-cols-12">
-          <div className="lg:col-span-3">
-            <Logo light />
-            <p className="mt-5 max-w-xs text-[0.9rem] leading-relaxed text-paper/55">{site.description}</p>
-            <ul className="mt-6 space-y-3 text-[0.88rem] text-paper/55">
-              {offices.map((o) => (
-                <li key={o.city}>
-                  <span className="label-plain block text-paper/40">{o.hq ? "Head office" : "Office"}</span>
-                  <span className="mt-1 block">{o.lines.join(", ")}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div className="grid gap-10 sm:grid-cols-2 lg:col-span-9 lg:grid-cols-4">
-            <Column title="Services" links={[...pillars.map((p) => ({ href: `/services/${p.slug}`, name: p.name })), { href: "/technologies", name: "Technologies" }]} />
-            <Column title="Industries" links={industries.map((i) => ({ href: `/industries/${i.slug}`, name: i.name }))} />
-            <Column title="Company" links={mainLinks.filter((l) => !["/services", "/industries"].includes(l.href)).concat([{ href: "/about/trust", name: "Trust" }, { href: "/about/locations", name: "Locations" }, { href: "/india", name: "Technicus in India" }])} />
-            <Column title="Insights" links={[...articles.slice(0, 4).map((a) => ({ href: `/insights/${a.slug}`, name: a.title })), { href: "/insights", name: "All insights" }]} />
-          </div>
+        <div className="grid gap-10 sm:grid-cols-2 lg:col-span-8 lg:grid-cols-4">
+          <Column title="Services" links={[...pillars.map((p) => ({ href: `/services/${p.slug}`, name: p.name })), { href: "/technologies", name: "Technologies" }]} />
+          <Column title="Industries" links={industries.map((i) => ({ href: `/industries/${i.slug}`, name: i.name }))} />
+          <Column title="Company" links={mainLinks.filter((l) => !["/services", "/industries"].includes(l.href)).concat([{ href: "/about/trust", name: "Trust" }, { href: "/about/locations", name: "Locations" }, { href: "/india", name: "Technicus in India" }])} />
+          <Column title="Insights" links={[...articles.slice(0, 4).map((a) => ({ href: `/insights/${a.slug}`, name: a.title })), { href: "/insights", name: "All insights" }]} />
         </div>
+      </div>
 
-        <div className="mt-16 flex flex-col gap-5 border-t border-paper/15 py-7 md:flex-row md:items-center md:justify-between">
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-[0.82rem] text-paper/50">
+      <div className="border-t border-line">
+        <div className="shell flex flex-col gap-5 py-6 md:flex-row md:items-center md:justify-between">
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-[0.82rem] text-ink/45">
             <span>
               © {new Date().getFullYear()} {site.legalName}
             </span>
             {legalPages.map((l) => (
-              <Link key={l.href} href={l.href} className="sweep hover:text-paper">
+              <Link key={l.href} href={l.href} className="transition-colors hover:text-ink">
                 {l.name}
               </Link>
             ))}
@@ -112,7 +117,7 @@ export async function Footer() {
           <ul className="flex gap-2">
             {social.map((s) => (
               <li key={s.name}>
-                <a href={s.href} target="_blank" rel="noreferrer" aria-label={s.name} className="flex h-10 w-10 items-center justify-center border border-paper/15 text-paper/70 transition-colors duration-300 hover:border-paper hover:bg-paper hover:text-ink">
+                <a href={s.href} target="_blank" rel="noreferrer" aria-label={s.name} className="flex h-10 w-10 items-center justify-center rounded-full border border-line text-ink/70 transition-[color,border-color,background-color,transform] duration-300 hover:border-blue hover:bg-blue hover:text-paper active:scale-90">
                   <Icon name={s.icon} />
                 </a>
               </li>

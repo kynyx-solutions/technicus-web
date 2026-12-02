@@ -80,7 +80,7 @@ export function ApplicationForm({ roles, role }: Props) {
             {options.map((option) => (
               <label key={option}>
                 <input type="radio" name="role" value={option} defaultChecked={(value("role") || OPEN) === option} className="peer sr-only" />
-                <span className="inline-flex cursor-pointer items-center border border-white/30 px-4 py-2.5 text-[0.95rem] leading-none font-medium transition-colors peer-checked:border-white peer-checked:bg-white peer-checked:text-navy peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-indigo hover:border-white">
+                <span className="inline-flex cursor-pointer items-center rounded-full border border-white/30 px-4 py-2.5 text-[0.95rem] leading-none font-medium transition-colors peer-checked:border-white peer-checked:bg-white peer-checked:text-navy peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-indigo hover:border-white">
                   {option}
                 </span>
               </label>

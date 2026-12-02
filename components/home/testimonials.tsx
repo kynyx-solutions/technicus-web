@@ -16,7 +16,7 @@ export function Testimonials({ items }: { items: Testimonial[] }) {
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={t.logo} alt={t.company || t.name} className="h-8 w-auto max-w-[6rem] object-contain" />
               ) : (
-                <span aria-hidden className="flex h-10 w-10 items-center justify-center rounded-full bg-ink font-serif text-paper">
+                <span aria-hidden className="flex h-10 w-10 items-center justify-center rounded-full bg-brand-indigo font-heading text-ink">
                   {t.name.charAt(0)}
                 </span>
               )}

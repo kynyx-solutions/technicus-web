@@ -76,7 +76,7 @@ export default async function LocalServicePage({ params }: Props) {
       </Section>
 
       <Section tone="grey" title={pageSeo[`/${page.slug}`]?.heading ?? "Why choose Technicus"}>
-        <p className="lead mb-12 max-w-3xl text-black/70" data-reveal>
+        <p className="lead mb-12 max-w-3xl text-ink/70" data-reveal>
           You work with a team based in Madhubani, Bihar, that builds for clients across India and abroad. Every project follows the same four steps, so you
           always know what is happening and what comes next.
         </p>

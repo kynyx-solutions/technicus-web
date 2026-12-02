@@ -57,7 +57,7 @@ export default async function TrustPage() {
 
       <Section tone="grey">
         <Intro label="Data protection" text="We collect only the personal data we need to reply to you and to deliver our work.">
-          <div className="mt-8 space-y-5 text-lg text-black/70" data-reveal>
+          <div className="mt-8 space-y-5 text-lg text-ink/70" data-reveal>
             <p>
               Our{" "}
               <Link href="/privacy" className="underline underline-offset-4">

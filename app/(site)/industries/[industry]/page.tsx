@@ -61,16 +61,16 @@ export default async function IndustryPage({ params }: Props) {
 
       {copy && (
         <Section tone="grey" title={seo?.heading ?? "How we help"}>
-          <ul className="border-t border-black/15">
+          <ul className="border-t border-line">
             {copy.solutions.map((s) => (
-              <li key={s.title} className="grid gap-4 border-b border-black/15 py-10 md:grid-cols-12 md:gap-10" data-reveal>
+              <li key={s.title} className="grid gap-4 border-b border-line py-10 md:grid-cols-12 md:gap-10" data-reveal>
                 <h3 className="h3 md:col-span-5">{s.title}</h3>
                 <div className="md:col-span-7">
-                  <p className="text-lg text-black/70">{s.text}</p>
+                  <p className="text-lg text-ink/70">{s.text}</p>
                   <ul className="mt-5 flex flex-wrap gap-2">
                     {s.links.map((href) => (
                       <li key={href}>
-                        <Link href={href} className="inline-flex border border-ink/20 px-4 py-2 text-[0.95rem] transition-colors hover:border-ink hover:bg-ink hover:text-paper">
+                        <Link href={href} className="inline-flex rounded-full border border-ink/20 px-4 py-2 text-[0.95rem] transition-colors hover:border-ink hover:bg-ink hover:text-paper">
                           {capabilityName(href)}
                         </Link>
                       </li>

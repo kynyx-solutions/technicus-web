@@ -1,7 +1,7 @@
 import Link from "next/link";
 
 const options = [
-  { href: "/", name: "Editorial (current home page)", text: "Warm paper, serif headlines and hairline rules, with a dot-field hero that reacts to the pointer and ink-fill service cards." },
+  { href: "/", name: "Final: cinematic in brand colours", text: "The chosen direction, now the live site: the 3D network hero and pinned scroll scenes in the Technicus indigo, sky and red." },
   { href: "/preview/cinematic", name: "Cinematic dark 3D", text: "A live 3D network, pinned scroll scenes, huge type and sideways-scrolling case studies." },
   { href: "/preview/kinetic", name: "Bold kinetic type", text: "Giant moving headlines, rotating words, strong colour blocks and cards that grow to fill the screen." },
   { href: "/preview/video", name: "Video-led premium", text: "Full-screen imagery under strong type, parallax photo sections and large photographic case studies." },

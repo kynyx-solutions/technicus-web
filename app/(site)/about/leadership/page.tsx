@@ -23,7 +23,7 @@ export default function LeadershipPage() {
       <Section>
         {team.length === 0 ? (
           <>
-            <p className="lead mx-auto max-w-2xl text-center text-black/65" data-reveal>
+            <p className="lead mx-auto max-w-2xl text-center text-ink/65" data-reveal>
               Profiles of our leadership team are being prepared and will be published here.
             </p>
             <DevNote>
@@ -41,8 +41,8 @@ export default function LeadershipPage() {
                   style={p.photo ? { backgroundImage: `url(${p.photo})` } : undefined}
                 />
                 <h2 className="text-2xl font-medium">{p.name}</h2>
-                <p className="mt-1 text-black/55">{p.role}</p>
-                <p className="mt-4 text-black/70">{p.bio}</p>
+                <p className="mt-1 text-ink/55">{p.role}</p>
+                <p className="mt-4 text-ink/70">{p.bio}</p>
                 <div className="mt-5">
                   <Tags items={p.expertise} />
                 </div>

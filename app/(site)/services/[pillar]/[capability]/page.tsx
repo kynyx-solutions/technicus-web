@@ -71,7 +71,7 @@ export default async function CapabilityPage({ params }: Props) {
                   {detail && (
                     <ul className="mt-6 flex flex-wrap gap-2">
                       {detail.deliverables.map((d) => (
-                        <li key={d} className="bg-sky px-3 py-1.5 text-[0.88rem] text-navy">
+                        <li key={d} className="rounded-full bg-sky px-3 py-1.5 text-[0.88rem] text-ink">
                           {d}
                         </li>
                       ))}

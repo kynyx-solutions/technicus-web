@@ -40,9 +40,9 @@ export default async function ArticlePage({ params }: Props) {
         title={article.title}
         lead={article.summary}
       >
-        <p className="mt-8 text-[0.95rem] text-black/55" data-reveal>
+        <p className="mt-8 text-[0.95rem] text-ink/55" data-reveal>
           {author && (
-            <Link href={`/insights/authors/${author.slug}`} className="sweep text-black">
+            <Link href={`/insights/authors/${author.slug}`} className="sweep text-ink">
               {author.name}
             </Link>
           )}
@@ -61,11 +61,11 @@ export default async function ArticlePage({ params }: Props) {
           <div className="article-body" dangerouslySetInnerHTML={{ __html: cleanHtml(article.html) }} />
           {author && (
             <div className="mt-16 card p-8">
-              <p className="label mb-3 text-black/50">Written by</p>
+              <p className="label mb-3 text-ink/50">Written by</p>
               <Link href={`/insights/authors/${author.slug}`} className="sweep text-2xl font-medium">
                 {author.name}
               </Link>
-              <p className="mt-3 text-base text-black/65">{author.bio}</p>
+              <p className="mt-3 text-base text-ink/65">{author.bio}</p>
             </div>
           )}
         </div>

@@ -1,55 +1,53 @@
-import { BrainCircuit, CloudCog, Code2, Compass, LifeBuoy, PenTool, TrendingUp, type LucideIcon } from "lucide-react";
+import { ArrowRight, ArrowUpRight, BrainCircuit, CloudCog, Code2, Compass, LifeBuoy, PenTool, TrendingUp, type LucideIcon } from "lucide-react";
 import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
 import { Art, PILLAR_ART, type ArtKind } from "@/components/art";
-import { DotField } from "@/components/dot-field";
+import { ClosingCall as ClosingStage } from "@/components/cinematic/client";
+import { Lines } from "@/components/cinematic/parts";
+import s from "@/components/cinematic/styles";
 import type { Faq, Step } from "@/content/copy/types";
 
 /*
-  Editorial corporate: serif headlines, a quiet grotesk, hairline rules,
-  square corners and one signal colour. See app/globals.css for the tokens
-  and the motion utilities used here.
+  The building blocks of every inner page, in the cinematic brand language:
+  a dark stage tinted with brand indigo, headlines in Instrument Sans, sky
+  for accents and red for the primary action. Tokens live in app/globals.css,
+  the cinematic components in components/cinematic.
 */
+
+const vars = (v: Record<string, string | number>) => v as CSSProperties;
 
 /* ---------- Small pieces ---------- */
 
 export function Arrow({ className = "" }: { className?: string }) {
-  return (
-    <svg aria-hidden viewBox="0 0 24 24" className={`h-[1em] w-[1em] ${className}`} fill="none" stroke="currentColor" strokeWidth="1.6">
-      <path d="M4 12h15M13 6l6 6-6 6" strokeLinecap="square" />
-    </svg>
-  );
+  return <ArrowRight aria-hidden className={`h-[1.05em] w-[1.05em] ${className}`} />;
 }
 
 /** "Learn more" with an arrow that slides on hover. */
 export function MoreLink({ label = "Learn more", className = "" }: { label?: string; className?: string }) {
   return (
-    <span className={`inline-flex items-center gap-2.5 text-[0.9rem] font-medium ${className}`}>
+    <span className={`inline-flex items-center gap-2 text-[0.9rem] font-medium text-blue ${className}`}>
       {label}
       <Arrow className="transition-transform duration-500 ease-(--ease-out-expo) group-hover:translate-x-1.5" />
     </span>
   );
 }
 
-/** An arrow in a square, used at the end of list rows. Turns diagonal on hover. */
-export function ArrowCircle({ tone = "dark", className = "" }: { tone?: "dark" | "light"; className?: string }) {
+/** A round arrow at the end of rows and cards. Fills with sky on hover. */
+export function ArrowCircle({ className = "" }: { tone?: "dark" | "light"; className?: string }) {
   return (
     <span
       aria-hidden
-      className={`inline-flex h-10 w-10 shrink-0 items-center justify-center border transition-[background-color,color,border-color] duration-300 ${
-        tone === "dark" ? "border-ink/15 text-ink group-hover:border-blue group-hover:bg-blue group-hover:text-white" : "border-paper/25 text-paper group-hover:border-paper group-hover:bg-paper group-hover:text-ink"
-      } ${className}`}
+      className={`inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-ink/20 text-ink transition-[background-color,border-color,color] duration-500 group-hover:border-blue group-hover:bg-blue group-hover:text-paper ${className}`}
     >
-      <Arrow className="transition-transform duration-500 ease-(--ease-out-expo) group-hover:-rotate-45" />
+      <ArrowRight size={18} className="transition-transform duration-500 ease-(--ease-out-expo) group-hover:-rotate-45" />
     </span>
   );
 }
 
-export function TalkButton({ tone = "dark", label = "Talk to us" }: { tone?: "dark" | "light"; label?: string }) {
+export function TalkButton({ label = "Talk to us" }: { tone?: "dark" | "light"; label?: string }) {
   return (
-    <Link href="/contact" className={`${tone === "dark" ? "btn-dark" : "btn-light"} group`}>
-      {label}
-      <Arrow className="transition-transform duration-500 ease-(--ease-out-expo) group-hover:translate-x-1" />
+    <Link href="/contact" className="btn-dark">
+      {label} <Arrow />
     </Link>
   );
 }
@@ -57,31 +55,31 @@ export function TalkButton({ tone = "dark", label = "Talk to us" }: { tone?: "da
 /** A note for the team, shown only while developing. Never in a production build. */
 export function DevNote({ children }: { children: ReactNode }) {
   if (process.env.NODE_ENV === "production") return null;
-  return <p className="my-8 border border-dashed border-blue/50 bg-sky px-4 py-3 font-mono text-xs leading-relaxed text-ink">Needs content: {children}</p>;
+  return <p className="my-8 rounded-xl border border-dashed border-blue/50 bg-blue/5 px-4 py-3 font-mono text-xs leading-relaxed text-ink">Needs content: {children}</p>;
 }
 
 export type Crumb = { href: string; name: string };
 
 function Breadcrumbs({ crumbs }: { crumbs: Crumb[] }) {
   return (
-    <nav aria-label="Breadcrumb" className="text-[0.82rem] text-muted">
-      <ol className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
+    <nav aria-label="Breadcrumb" className={`${s.mono} text-ink/45`}>
+      <ol className="flex flex-wrap items-center gap-x-3 gap-y-1">
         <li>
-          <Link href="/" className="sweep">
+          <Link href="/" className="transition-colors hover:text-ink">
             Home
           </Link>
         </li>
         {crumbs.map((c, i) => (
-          <li key={c.href} className="flex items-center gap-2.5">
-            <span aria-hidden className="text-ink/30">
+          <li key={c.href} className="flex items-center gap-3">
+            <span aria-hidden className="text-ink/25">
               /
             </span>
             {i === crumbs.length - 1 ? (
-              <span aria-current="page" className="text-ink">
+              <span aria-current="page" className="text-ink/80">
                 {c.name}
               </span>
             ) : (
-              <Link href={c.href} className="sweep">
+              <Link href={c.href} className="transition-colors hover:text-ink">
                 {c.name}
               </Link>
             )}
@@ -97,26 +95,39 @@ function Breadcrumbs({ crumbs }: { crumbs: Crumb[] }) {
 type Tone = "light" | "dark" | "grey";
 
 const toneClass: Record<Tone, string> = {
-  light: "bg-white text-ink",
-  dark: "bg-navy text-paper",
-  grey: "bg-paper text-ink",
+  light: "bg-paper",
+  grey: "bg-mist",
+  dark: "bg-navy",
 };
 
-const delay = (i: number) => ({ "--i": i }) as CSSProperties;
+/** Rings and nodes that turn slowly behind inner-page heroes: the network
+ *  motif from the home page, in two dimensions. */
+function HeroRings() {
+  return (
+    <svg viewBox="0 0 600 600" aria-hidden className="slow-turn h-full w-full">
+      <circle cx="300" cy="300" r="298" fill="none" stroke="rgba(243,243,250,0.08)" />
+      <circle cx="300" cy="300" r="230" fill="none" stroke="rgba(243,243,250,0.07)" strokeDasharray="2 7" />
+      <circle cx="300" cy="300" r="160" fill="none" stroke="rgba(18,180,242,0.16)" />
+      <circle cx="300" cy="300" r="90" fill="none" stroke="rgba(243,243,250,0.06)" />
+      <circle cx="300" cy="2" r="4" fill="#12b4f2" />
+      <circle cx="300" cy="2" r="16" fill="#12b4f2" opacity="0.18" />
+      <circle cx="70" cy="300" r="3" fill="#de1e24" />
+      <circle cx="460" cy="300" r="2.5" fill="rgba(243,243,250,0.7)" />
+      <circle cx="300" cy="530" r="3" fill="#12b4f2" opacity="0.7" />
+      <path d="M300 2 L460 300 L300 530 L70 300 Z" fill="none" stroke="rgba(18,180,242,0.12)" />
+    </svg>
+  );
+}
 
-/** The heading, word by word, each rising out of its own mask. The closing
- *  words are set in italic, as an editor would stress them. */
+/** The heading, word by word, each rising out of its own mask. */
 function HeroTitle({ title, small }: { title: string; small: boolean }) {
   const words = title.split(/\s+/).filter(Boolean);
-  const stressFrom = words.length > 4 ? words.length - 2 : words.length;
   return (
-    <h1 className={`${small ? "display-sm" : "display"} max-w-[16ch]`}>
+    <h1 className={`${small ? "display-sm" : "display"} max-w-[18ch]`}>
       {words.map((w, i) => (
         <span key={`${w}-${i}`}>
           <span className="mask-word">
-            <span className={i >= stressFrom ? "italic" : ""} style={delay(i)}>
-              {w}
-            </span>
+            <span style={vars({ "--i": i })}>{w}</span>
           </span>
           {i < words.length - 1 ? " " : ""}
         </span>
@@ -126,9 +137,9 @@ function HeroTitle({ title, small }: { title: string; small: boolean }) {
 }
 
 /**
- * The top of every page, on paper. The heading builds in word by word over
- * the dot field (the brand motif); a hairline draws across beneath it, then
- * the lead and the actions settle in on either side of the rule.
+ * The top of every inner page: brand glows and slowly turning rings on the
+ * dark stage, breadcrumbs and a label, the heading rising word by word, then
+ * the lead and the actions.
  */
 export function Hero({
   eyebrow,
@@ -153,58 +164,66 @@ export function Hero({
 }) {
   const small = Boolean(crumbs);
   return (
-    <section data-tone="light" className="relative isolate overflow-hidden bg-paper text-ink">
-      <div className="absolute inset-y-0 right-0 -z-10 w-full md:w-[62%] [mask-image:linear-gradient(to_right,transparent,black_35%)]">
-        <DotField />
+    <section data-tone="dark" className="relative isolate -mt-[72px] overflow-hidden bg-paper pt-[72px]">
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 -z-10"
+        style={{
+          background:
+            "radial-gradient(45% 60% at 82% 30%, rgba(49,40,127,0.6), transparent 70%), radial-gradient(30% 40% at 78% 26%, rgba(18,180,242,0.12), transparent 70%), radial-gradient(25% 30% at 95% 70%, rgba(222,30,36,0.06), transparent 70%)",
+        }}
+      />
+      <div aria-hidden className="pointer-events-none absolute top-1/2 -right-[12%] -z-10 hidden aspect-square w-[52vw] max-w-[760px] -translate-y-1/2 opacity-80 md:block">
+        <HeroRings />
       </div>
-      <div className={`shell ${small ? "pt-12 pb-14 md:pt-16 md:pb-20" : "pt-16 pb-16 md:pt-28 md:pb-24"}`}>
-        <div className="flex flex-wrap items-center justify-between gap-4">
-          {crumbs ? (
-            <div className="hero-in" style={delay(0)}>
+      <div className="grid-pattern pointer-events-none absolute inset-0 -z-10 opacity-40 [mask-image:radial-gradient(ellipse_60%_70%_at_80%_30%,black,transparent)]" />
+      <div className={`shell ${small ? "pt-14 pb-16 md:pt-20 md:pb-24" : "pt-20 pb-20 md:pt-32 md:pb-28"}`}>
+        <div className="flex flex-col gap-5">
+          {crumbs && (
+            <div className="hero-in" style={vars({ "--i": 0 })}>
               <Breadcrumbs crumbs={crumbs} />
             </div>
-          ) : (
-            <span />
           )}
           {eyebrow && (
-            <p className="label hero-in text-ink" style={delay(0)}>
+            <p className="label hero-in text-ink/70" style={vars({ "--i": 0 })}>
               {eyebrow}
             </p>
           )}
         </div>
-        <div className={small ? "mt-10 md:mt-14" : "mt-14 md:mt-20"}>
+        <div className="mt-8 md:mt-10">
           <HeroTitle title={title} small={small} />
         </div>
-        <div aria-hidden className="rule-draw mt-12 h-px bg-ink/20 md:mt-16" />
-        <div className="mt-8 grid gap-8 md:grid-cols-12 md:items-end">
-          {lead && (
-            <p className="lead hero-in text-ink/75 md:col-span-7 lg:col-span-6" style={delay(1)}>
-              {lead}
-            </p>
-          )}
-          {actions && (
-            <div className="hero-in flex flex-wrap gap-3 md:col-span-5 md:col-start-8 md:justify-end lg:col-span-6 lg:col-start-7" style={delay(2)}>
-              <TalkButton />
-              <Link href="/work" className="btn-outline">
-                See our work
-              </Link>
-            </div>
-          )}
-        </div>
+        {(lead || actions) && (
+          <div className="mt-10 grid gap-8 md:mt-12 md:grid-cols-12 md:items-end">
+            {lead && (
+              <p className="lead hero-in max-w-[46ch] text-ink/70 md:col-span-7" style={vars({ "--i": 1 })}>
+                {lead}
+              </p>
+            )}
+            {actions && (
+              <div className="hero-in flex flex-wrap gap-3 md:col-span-5 md:justify-end" style={vars({ "--i": 2 })}>
+                <TalkButton />
+                <Link href="/work" className="btn-outline">
+                  See our work
+                </Link>
+              </div>
+            )}
+          </div>
+        )}
         {children && (
-          <div className="hero-in" style={delay(3)}>
+          <div className="hero-in" style={vars({ "--i": 3 })}>
             {children}
           </div>
         )}
+      </div>
+      <div aria-hidden className="shell">
+        <div className="rule-draw h-px bg-line" />
       </div>
     </section>
   );
 }
 
-/**
- * A page section. The label sits in a narrow left column and the heading in
- * the wide right one, on a hairline that spans the grid.
- */
+/** A page section: label, heading and lead on the left, an action on the right. */
 export function Section({
   id,
   title,
@@ -226,55 +245,47 @@ export function Section({
   eyebrow?: string;
 }) {
   const dark = tone === "dark";
-  const hasHead = Boolean(title || lead);
   return (
-    <section id={id} data-tone={dark ? "dark" : "light"} className={`relative ${toneClass[tone]} py-16 md:py-24`}>
+    <section id={id} data-tone="dark" className={`relative isolate overflow-hidden ${toneClass[tone]} py-20 text-ink md:py-28`}>
+      {dark && <div aria-hidden className="pointer-events-none absolute -top-40 left-1/2 -z-10 h-80 w-[60rem] -translate-x-1/2 rounded-full bg-brand-indigo/45 blur-3xl" />}
       <div className="inner">
-        {hasHead &&
-          (center ? (
-            <header className="mx-auto mb-12 max-w-3xl text-center md:mb-16">
+        {(title || lead || eyebrow) && (
+          <header className={`mb-12 md:mb-16 ${center ? "mx-auto max-w-3xl text-center" : "flex flex-wrap items-end justify-between gap-x-10 gap-y-6"}`}>
+            <div className={center ? "" : "max-w-3xl"}>
+              {eyebrow && (
+                <p className={`label mb-6 text-ink/60 ${center ? "justify-center" : ""}`} data-reveal>
+                  {eyebrow}
+                </p>
+              )}
               {title && (
                 <h2 className="h2" data-reveal>
                   {title}
                 </h2>
               )}
-              {lead && <p className={`lead mx-auto mt-5 max-w-2xl ${dark ? "text-paper/70" : "text-muted"}`}>{lead}</p>}
-            </header>
-          ) : (
-            <header className={`mb-12 grid gap-6 border-t pt-6 md:mb-16 md:grid-cols-12 md:gap-10 ${dark ? "border-paper/15" : "border-ink/15"}`}>
-              <div className="md:col-span-3">{eyebrow && <p className={`label ${dark ? "text-paper/80" : "text-ink"}`}>{eyebrow}</p>}</div>
-              <div className="md:col-span-9">
-                <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-6">
-                  {title && (
-                    <h2 className="h2 max-w-[20ch]" data-reveal>
-                      {title}
-                    </h2>
-                  )}
-                  {action && <div data-reveal>{action}</div>}
-                </div>
-                {lead && (
-                  <p className={`lead mt-5 max-w-2xl ${dark ? "text-paper/70" : "text-muted"}`} data-reveal>
-                    {lead}
-                  </p>
-                )}
-              </div>
-            </header>
-          ))}
+              {lead && (
+                <p className={`lead mt-5 text-muted ${center ? "mx-auto max-w-2xl" : "max-w-2xl"}`} data-reveal>
+                  {lead}
+                </p>
+              )}
+            </div>
+            {action && <div data-reveal>{action}</div>}
+          </header>
+        )}
         {children}
       </div>
     </section>
   );
 }
 
-/** A label on the left and a large serif paragraph on the right. */
+/** A label on the left and a large statement on the right. */
 export function Intro({ label, text, children }: { label: string; text: string; children?: ReactNode }) {
   return (
-    <div className="grid gap-5 md:grid-cols-12 md:gap-10">
-      <p className="label pt-2 text-ink md:col-span-3" data-reveal>
+    <div className="grid gap-6 md:grid-cols-12 md:gap-10">
+      <p className="label pt-3 text-ink/60 md:col-span-3" data-reveal>
         {label}
       </p>
       <div className="md:col-span-9">
-        <p className="max-w-[34ch] font-serif text-[1.65rem] leading-[1.22] tracking-[-0.02em] md:text-[2.2rem]" data-reveal>
+        <p className="max-w-[30ch] font-heading text-[1.8rem] leading-[1.18] font-medium tracking-[-0.035em] md:text-[2.6rem]" data-reveal>
           {text}
         </p>
         {children}
@@ -285,7 +296,7 @@ export function Intro({ label, text, children }: { label: string; text: string; 
 
 export function Prose({ paragraphs }: { paragraphs: string[] }) {
   return (
-    <div className="max-w-[44rem] space-y-5 text-[1.05rem] leading-relaxed text-ink/75 md:text-lg">
+    <div className="max-w-[44rem] space-y-5 text-[1.05rem] leading-relaxed text-ink/70 md:text-lg">
       {paragraphs.map((p) => (
         <p key={p} data-reveal>
           {p}
@@ -308,33 +319,32 @@ export type StackItem = {
 
 const PILLAR_ICONS: LucideIcon[] = [Compass, PenTool, Code2, BrainCircuit, CloudCog, TrendingUp, LifeBuoy];
 
-/**
- * The service areas on a hairline grid. Hovering a cell fills it with ink
- * from the bottom edge; the text turns to paper and the arrow turns.
- */
+/** The service areas as cards. Their edge lights up in sky where the pointer is. */
 export function ServiceStack({ items }: { items: StackItem[] }) {
   return (
-    <ul className="ruled grid sm:grid-cols-2 lg:grid-cols-4">
+    <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
       {items.map((item) => {
         const Icon = PILLAR_ICONS[item.index % PILLAR_ICONS.length];
         return (
           <li key={item.href} data-reveal className="flex">
-            <div className="card-fill group flex w-full flex-col p-7 md:p-8">
+            <div className="card-press group flex w-full flex-col p-7">
               <div className="flex items-start justify-between">
-                <Icon size={26} strokeWidth={1.3} aria-hidden className="text-blue transition-colors duration-500" />
-                <ArrowCircle className="transition-colors duration-500 group-hover:!border-paper/30 group-hover:!bg-transparent group-hover:!text-paper" />
+                <span className="grid size-12 place-items-center rounded-full border border-blue/30 bg-blue/10 text-blue">
+                  <Icon size={22} strokeWidth={1.6} aria-hidden />
+                </span>
+                <ArrowCircle />
               </div>
-              <h3 className="mt-14 font-serif text-[1.65rem] leading-[1.08] tracking-[-0.02em] text-ink transition-colors duration-500 group-hover:text-paper">
+              <h3 className="mt-12 font-heading text-[1.55rem] leading-[1.08] font-medium tracking-[-0.03em]">
                 <Link href={item.href} className="after:absolute after:inset-0">
                   {item.title}
                 </Link>
               </h3>
-              <p className="mt-3 text-[0.95rem] leading-relaxed text-muted transition-colors duration-500 group-hover:text-paper/70">{item.text}</p>
+              <p className="mt-3 text-[0.95rem] leading-relaxed text-muted">{item.text}</p>
               {item.links && (
-                <ul className="relative z-10 mt-6 space-y-1.5 border-t border-line pt-5 text-[0.86rem] transition-colors duration-500 group-hover:border-paper/15">
+                <ul className="relative z-10 mt-6 space-y-1.5 border-t border-line pt-5 text-[0.86rem]">
                   {item.links.slice(0, 4).map((l) => (
                     <li key={l.href}>
-                      <Link href={l.href} className="sweep text-ink/80 transition-colors duration-500 group-hover:text-paper/85">
+                      <Link href={l.href} className="text-ink/70 transition-colors hover:text-blue">
                         {l.name}
                       </Link>
                     </li>
@@ -346,13 +356,14 @@ export function ServiceStack({ items }: { items: StackItem[] }) {
         );
       })}
       <li data-reveal className="flex">
-        <div className="flex w-full flex-col justify-between bg-blue p-7 text-white md:p-8">
-          <p className="label-plain text-white/80">Where to start</p>
-          <div className="mt-14">
-            <h3 className="font-serif text-[1.65rem] leading-[1.08] tracking-[-0.02em]">Not sure which of these you need?</h3>
-            <p className="mt-3 text-[0.95rem] leading-relaxed text-white/80">Describe the problem. We will tell you plainly which mix fits, and what it would take.</p>
-            <Link href="/contact" className="group mt-7 inline-flex items-center gap-3 border-b border-white/50 pb-1 text-[0.93rem] font-medium hover:border-white">
-              Talk to us <Arrow className="transition-transform duration-500 ease-(--ease-out-expo) group-hover:translate-x-1" />
+        <div className="relative isolate flex w-full flex-col justify-between overflow-hidden rounded-2xl bg-brand-indigo p-7">
+          <div aria-hidden className="pointer-events-none absolute -right-16 -bottom-16 -z-10 size-64 rounded-full bg-brand-sky/30 blur-3xl" />
+          <p className={`${s.mono} text-ink/70`}>Where to start</p>
+          <div className="mt-12">
+            <h3 className="font-heading text-[1.55rem] leading-[1.08] font-medium tracking-[-0.03em]">Not sure which of these you need?</h3>
+            <p className="mt-3 text-[0.95rem] leading-relaxed text-ink/75">Describe the problem. We will tell you plainly which mix fits, and what it would take.</p>
+            <Link href="/contact" className="btn-dark mt-7">
+              Talk to us <Arrow />
             </Link>
           </div>
         </div>
@@ -368,18 +379,19 @@ export type RowItem = { href: string; title: string; text?: string; meta?: strin
 /** An index: rows on hairlines, each a link. The title slides on hover. */
 export function Rows({ items }: { items: RowItem[] }) {
   return (
-    <ul className="border-t border-current/15">
+    <ul className="border-t border-line">
       {items.map((item) => (
-        <li key={item.href} data-reveal className="border-b border-current/15">
-          <Link href={item.href} className="group grid gap-3 py-7 md:grid-cols-12 md:gap-10 md:py-8">
+        <li key={item.href} data-reveal className="border-b border-line">
+          <Link href={item.href} className="group relative isolate grid gap-3 overflow-hidden py-7 md:grid-cols-12 md:gap-10 md:py-9">
+            <span aria-hidden className="absolute inset-0 -z-10 origin-left scale-x-0 bg-gradient-to-r from-blue/10 to-transparent transition-transform duration-700 ease-(--ease-out-expo) group-hover:scale-x-100" />
             <div className="md:col-span-5">
-              <span className="block font-serif text-[1.6rem] leading-[1.1] tracking-[-0.02em] transition-transform duration-500 ease-(--ease-out-expo) group-hover:translate-x-2 md:text-[1.9rem]">
+              <span className="block font-heading text-[1.65rem] leading-[1.08] font-medium tracking-[-0.03em] transition-transform duration-500 ease-(--ease-out-expo) group-hover:translate-x-2 md:text-[2rem]">
                 {item.title}
               </span>
-              {item.meta && <span className="label-plain mt-3 block opacity-60">{item.meta}</span>}
+              {item.meta && <span className={`${s.mono} mt-3 block text-ink/45`}>{item.meta}</span>}
             </div>
             <div className="flex items-start justify-between gap-8 md:col-span-7">
-              {item.text && <span className="max-w-xl opacity-70">{item.text}</span>}
+              {item.text && <span className="max-w-xl text-ink/65">{item.text}</span>}
               <ArrowCircle className="hidden md:inline-flex" />
             </div>
           </Link>
@@ -391,18 +403,21 @@ export function Rows({ items }: { items: RowItem[] }) {
 
 export type CardItem = { href: string; title: string; text?: string; meta?: string; image?: string };
 
-/** Link cards on a hairline grid. */
+/** Link cards. */
 export function Cards({ items, columns = 3 }: { items: CardItem[]; columns?: 2 | 3 | 4 }) {
   const cols = { 2: "md:grid-cols-2", 3: "md:grid-cols-2 lg:grid-cols-3", 4: "sm:grid-cols-2 lg:grid-cols-4" }[columns];
   return (
-    <ul className={`ruled grid ${cols}`}>
+    <ul className={`grid gap-4 ${cols}`}>
       {items.map((item) => (
         <li key={item.href} data-reveal className="flex">
-          <Link href={item.href} className="card-press group flex w-full flex-col !border-0 p-7 text-ink md:p-8">
-            {item.meta && <span className="label-plain mb-4 text-muted">{item.meta}</span>}
-            <span className="block text-[1.15rem] font-medium tracking-[-0.015em]">{item.title}</span>
+          <Link href={item.href} className="card-press group flex w-full flex-col p-7">
+            {item.meta && <span className={`${s.mono} mb-4 text-ink/45`}>{item.meta}</span>}
+            <span className="flex items-start justify-between gap-4">
+              <span className="block font-heading text-[1.3rem] leading-[1.15] font-medium tracking-[-0.025em]">{item.title}</span>
+              <ArrowUpRight size={20} aria-hidden className="shrink-0 text-ink/40 transition-[color,transform] duration-500 ease-(--ease-out-expo) group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-blue" />
+            </span>
             {item.text && <span className="mt-3 block text-[0.95rem] leading-relaxed text-muted">{item.text}</span>}
-            <MoreLink className="mt-auto pt-8 text-ink/70 group-hover:text-blue" />
+            <MoreLink className="mt-auto pt-8" />
           </Link>
         </li>
       ))}
@@ -410,24 +425,25 @@ export function Cards({ items, columns = 3 }: { items: CardItem[]; columns?: 2 |
   );
 }
 
-/** Article cards: a picture, then the title in the serif. */
+/** Article cards: a picture, then the title. */
 export function PostCards({ items }: { items: CardItem[] }) {
   return (
-    <ul className="grid gap-x-8 gap-y-12 md:grid-cols-3">
+    <ul className="grid gap-4 md:grid-cols-3">
       {items.map((item, i) => (
-        <li key={item.href} data-reveal>
-          <Link href={item.href} className="group block text-ink">
-            <span className="relative block aspect-[4/3] overflow-hidden bg-sky">
+        <li key={item.href} data-reveal className="flex">
+          <Link href={item.href} className="card-press group flex w-full flex-col">
+            <span className="relative block aspect-[16/10] overflow-hidden bg-sky">
               {item.image ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={item.image} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover transition-transform duration-1000 ease-(--ease-out-expo) group-hover:scale-[1.04]" />
               ) : (
-                <Art kind={PILLAR_ART[(i + 2) % PILLAR_ART.length]} tone="light" className="absolute inset-0 h-full w-full p-6 transition-transform duration-1000 ease-(--ease-out-expo) group-hover:scale-[1.04]" />
+                <Art kind={PILLAR_ART[(i + 2) % PILLAR_ART.length]} tone="dark" className="absolute inset-0 h-full w-full p-6 transition-transform duration-1000 ease-(--ease-out-expo) group-hover:scale-[1.04]" />
               )}
             </span>
-            {item.meta && <span className="label-plain mt-5 block text-muted">{item.meta}</span>}
-            <span className="mt-3 block font-serif text-[1.45rem] leading-[1.15] tracking-[-0.015em]">
-              <span className="sweep">{item.title}</span>
+            <span className="flex flex-1 flex-col p-7">
+              {item.meta && <span className={`${s.mono} text-ink/45`}>{item.meta}</span>}
+              <span className="mt-3 block font-heading text-[1.35rem] leading-[1.15] font-medium tracking-[-0.025em]">{item.title}</span>
+              <MoreLink label="Read" className="mt-auto pt-6" />
             </span>
           </Link>
         </li>
@@ -438,47 +454,61 @@ export function PostCards({ items }: { items: CardItem[] }) {
 
 export type WorkItem = { href: string; client: string; summary: string; meta: string };
 
-/** Case studies: a large plate with the client name, a caption beneath. */
+// Where the glow sits on each case-study card, so no two look alike.
+const GLOW = [
+  ["82%", "12%"],
+  ["18%", "16%"],
+  ["70%", "88%"],
+  ["30%", "80%"],
+  ["88%", "50%"],
+  ["50%", "8%"],
+];
+
+/** Case studies: a dark plate with a dot field and a brand glow, the client large. */
 export function WorkGrid({ items }: { items: WorkItem[] }) {
   return (
-    <ul className="grid gap-x-8 gap-y-14 md:grid-cols-2">
-      {items.map((item, i) => (
-        <li key={item.href} data-reveal>
-          <Link href={item.href} className="group block">
-            <span className="relative flex aspect-[16/10] items-end overflow-hidden bg-sky p-7">
-              <Art
-                kind={PILLAR_ART[(i + 1) % PILLAR_ART.length]}
-                tone="light"
-                className="absolute inset-0 h-full w-full p-10 transition-transform duration-1000 ease-(--ease-out-expo) group-hover:scale-[1.04]"
+    <ul className="grid gap-4 md:grid-cols-2">
+      {items.map((item, i) => {
+        const [ax, ay] = GLOW[i % GLOW.length];
+        return (
+          <li key={item.href} data-reveal className="flex">
+            <Link href={item.href} className="card-press group flex min-h-[380px] w-full flex-col p-8 md:min-h-[440px]">
+              <span
+                aria-hidden
+                className="grid-pattern pointer-events-none absolute inset-0 -z-10 opacity-60 transition-opacity duration-700 group-hover:opacity-100"
+                style={{ maskImage: `radial-gradient(60% 60% at ${ax} ${ay}, black, transparent)`, WebkitMaskImage: `radial-gradient(60% 60% at ${ax} ${ay}, black, transparent)` }}
               />
-              <span className="absolute inset-0 bg-ink opacity-0 transition-opacity duration-500 group-hover:opacity-90" />
-              <span className="relative font-serif text-[2.2rem] leading-none tracking-[-0.03em] text-ink transition-colors duration-500 group-hover:text-paper md:text-[2.8rem]">
-                {item.client}
+              <span
+                aria-hidden
+                className="pointer-events-none absolute inset-0 -z-10 opacity-70 transition-opacity duration-700 group-hover:opacity-100"
+                style={{ background: `radial-gradient(45% 55% at ${ax} ${ay}, rgba(49,40,127,0.7), transparent 70%), radial-gradient(20% 25% at ${ax} ${ay}, rgba(18,180,242,0.18), transparent 70%)` }}
+              />
+              <span className={`${s.mono} text-ink/50`}>{item.meta}</span>
+              <span className="mt-auto block pt-16">
+                <span className="block font-heading text-[clamp(2.2rem,4vw,3.4rem)] leading-[0.95] font-medium tracking-[-0.045em]">{item.client}</span>
+                <span className="mt-5 block max-w-[40ch] leading-relaxed text-ink/70">{item.summary}</span>
               </span>
-              <span className="absolute top-6 right-6 opacity-0 transition-opacity duration-500 group-hover:opacity-100">
-                <ArrowCircle tone="light" />
+              <span className="mt-8 flex items-center justify-between">
+                <MoreLink label="View case study" />
+                <ArrowCircle />
               </span>
-            </span>
-            <span className="mt-5 grid gap-2 border-t border-current/15 pt-4 md:grid-cols-12 md:gap-6">
-              <span className="label-plain opacity-60 md:col-span-4">{item.meta}</span>
-              <span className="leading-snug md:col-span-8">{item.summary}</span>
-            </span>
-          </Link>
-        </li>
-      ))}
+            </Link>
+          </li>
+        );
+      })}
     </ul>
   );
 }
 
-/** Stages or principles on a hairline grid. No numbers: each opens with a
- *  short vermilion rule that draws across when it comes into view. */
+/** Stages or principles as cards. No numbers: each opens with a short sky
+ *  rule that grows on hover. */
 export function Steps({ steps }: { steps: Step[] }) {
   return (
-    <ul className={`ruled grid md:grid-cols-2 ${steps.length % 4 === 0 ? "lg:grid-cols-4" : "lg:grid-cols-3"}`}>
+    <ul className={`grid gap-4 md:grid-cols-2 ${steps.length % 4 === 0 ? "lg:grid-cols-4" : "lg:grid-cols-3"}`}>
       {steps.map((step) => (
-        <li key={step.title} data-reveal className="group flex flex-col bg-white p-7 text-ink md:p-8">
-          <span aria-hidden className="block h-0.5 w-8 bg-blue transition-[width] duration-700 ease-(--ease-out-expo) group-hover:w-16" />
-          <h3 className="mt-10 font-serif text-[1.65rem] leading-[1.08] tracking-[-0.02em]">{step.title}</h3>
+        <li key={step.title} data-reveal className="group card flex flex-col p-7 transition-colors duration-500 hover:bg-sky">
+          <span aria-hidden className="block h-0.5 w-10 rounded-full bg-blue shadow-[0_0_14px_rgba(18,180,242,0.7)] transition-[width] duration-700 ease-(--ease-out-expo) group-hover:w-20" />
+          <h3 className="mt-10 font-heading text-[1.55rem] leading-[1.08] font-medium tracking-[-0.03em]">{step.title}</h3>
           <p className="mt-3 text-[0.95rem] leading-relaxed text-muted">{step.text}</p>
         </li>
       ))}
@@ -490,9 +520,9 @@ export function Features({ items, columns = 2 }: { items: Step[]; columns?: 2 | 
   return (
     <ul className={`grid gap-x-10 gap-y-10 ${columns === 4 ? "sm:grid-cols-2 lg:grid-cols-4" : "md:grid-cols-2"}`}>
       {items.map((item) => (
-        <li key={item.title} data-reveal className="border-t border-current/20 pt-5">
+        <li key={item.title} data-reveal className="border-t border-line pt-6">
           <h3 className="h3">{item.title}</h3>
-          <p className="mt-2 opacity-70">{item.text}</p>
+          <p className="mt-2 text-ink/65">{item.text}</p>
         </li>
       ))}
     </ul>
@@ -501,14 +531,14 @@ export function Features({ items, columns = 2 }: { items: Step[]; columns?: 2 | 
 
 export function Faqs({ faqs }: { faqs: Faq[] }) {
   return (
-    <div className="border-t border-ink/15 text-ink">
+    <div className="border-t border-line">
       {faqs.map((faq) => (
-        <details key={faq.q} className="group border-b border-ink/15" data-reveal>
-          <summary className="flex cursor-pointer list-none items-center justify-between gap-8 py-6 text-[1.1rem] font-medium tracking-[-0.01em] transition-colors duration-200 hover:text-blue md:text-[1.2rem] [&::-webkit-details-marker]:hidden">
+        <details key={faq.q} className="group border-b border-line" data-reveal>
+          <summary className="flex cursor-pointer list-none items-center justify-between gap-8 py-6 font-heading text-[1.15rem] font-medium tracking-[-0.02em] transition-colors duration-200 hover:text-blue md:text-[1.35rem] [&::-webkit-details-marker]:hidden">
             {faq.q}
-            <span aria-hidden className="relative h-4 w-4 shrink-0">
-              <span className="absolute top-1/2 left-0 h-px w-4 bg-current" />
-              <span className="absolute top-0 left-1/2 h-4 w-px bg-current transition-transform duration-500 ease-(--ease-out-expo) group-open:scale-y-0" />
+            <span aria-hidden className="relative grid size-10 shrink-0 place-items-center rounded-full border border-ink/20 transition-colors duration-300 group-open:border-blue group-open:bg-blue group-open:text-paper">
+              <span className="absolute h-px w-3.5 bg-current" />
+              <span className="absolute h-3.5 w-px bg-current transition-transform duration-500 ease-(--ease-out-expo) group-open:scale-y-0" />
             </span>
           </summary>
           <p className="max-w-3xl pb-7 leading-relaxed text-muted">{faq.a}</p>
@@ -522,7 +552,7 @@ export function Tags({ items }: { items: string[] }) {
   return (
     <ul className="flex flex-wrap gap-2">
       {items.map((item) => (
-        <li key={item} data-reveal className="border border-current/20 px-3.5 py-2 text-[0.9rem]">
+        <li key={item} data-reveal className="rounded-full border border-line bg-white/[0.03] px-4 py-2 text-[0.9rem] text-ink/80">
           {item}
         </li>
       ))}
@@ -532,10 +562,10 @@ export function Tags({ items }: { items: string[] }) {
 
 export function BulletList({ items }: { items: string[] }) {
   return (
-    <ul className="border-t border-current/15">
+    <ul className="border-t border-line">
       {items.map((item) => (
-        <li key={item} data-reveal className="flex gap-4 border-b border-current/15 py-4 text-[1.02rem]">
-          <span aria-hidden className="mt-[0.7em] h-1.5 w-1.5 shrink-0 bg-blue" />
+        <li key={item} data-reveal className="flex gap-4 border-b border-line py-4 text-[1.02rem] text-ink/85">
+          <span aria-hidden className="mt-[0.6em] size-1.5 shrink-0 rounded-full bg-blue shadow-[0_0_10px_rgba(18,180,242,0.8)]" />
           <span>{item}</span>
         </li>
       ))}
@@ -546,51 +576,51 @@ export function BulletList({ items }: { items: string[] }) {
 export function Stats({ items }: { items: { value: number; suffix?: string; label: string }[] }) {
   if (items.length === 0) return null;
   return (
-    <ul className="grid border-t border-ink/15 sm:grid-cols-2 lg:grid-cols-4">
-      {items.map((s) => (
-        <li key={s.label} data-reveal className="border-b border-ink/15 py-8 sm:pr-8 lg:border-b-0 lg:border-l lg:pl-8 lg:first:border-l-0 lg:first:pl-0">
-          <p className="font-serif text-[4rem] leading-none tracking-[-0.04em] tabular-nums">
-            <span data-count={s.value}>{s.value}</span>
-            <span className="text-blue">{s.suffix}</span>
+    <ul className="grid border-t border-line sm:grid-cols-2 lg:grid-cols-4">
+      {items.map((st) => (
+        <li key={st.label} data-reveal className="border-b border-line py-8 sm:pr-8 lg:border-b-0 lg:border-l lg:pl-8 lg:first:border-l-0 lg:first:pl-0">
+          <p className="font-heading text-[4rem] leading-none font-medium tracking-[-0.05em] tabular-nums">
+            <span data-count={st.value}>{st.value}</span>
+            <span className="text-blue">{st.suffix}</span>
           </p>
-          <p className="mt-4 max-w-[16rem] text-[0.95rem] text-muted">{s.label}</p>
+          <p className="mt-4 max-w-[16rem] text-[0.95rem] text-muted">{st.label}</p>
         </li>
       ))}
     </ul>
   );
 }
 
-/** Closes every page except Contact: one large serif line and a way in. */
+/** Closes every page except Contact: a horizon of brand light rises as it comes into view. */
 export function ClosingCall({
-  line = "Tell us what you are trying to build.",
-  lead = "A short call is usually enough to see whether we are the right team. If we are not, we will say so.",
+  line = "Have something worth building?",
+  lead = "Tell us where you are and what you need. We will come back to you with a clear next step.",
 }: {
   line?: string;
   lead?: string;
 }) {
+  // Two balanced lines for the masked rise.
+  const words = line.split(/\s+/);
+  const cut = Math.ceil(words.length / 2);
+  const lines = words.length > 3 ? [words.slice(0, cut).join(" "), words.slice(cut).join(" ")] : [line];
   return (
-    <section data-tone="light" className="bg-paper py-20 text-ink md:py-32">
-      <div className="inner">
-        <div className="grid gap-10 border-t border-ink/15 pt-8 md:grid-cols-12">
-          <p className="label md:col-span-3" data-reveal>
-            Start a conversation
-          </p>
-          <div className="md:col-span-9">
-            <h2 className="display-sm max-w-[18ch]" data-reveal>
-              {line}
-            </h2>
-            <div className="mt-10 grid gap-8 md:grid-cols-9 md:items-end" data-reveal>
-              <p className="lead text-ink/70 md:col-span-5">{lead}</p>
-              <div className="flex flex-wrap gap-3 md:col-span-4 md:justify-end">
-                <TalkButton label="Get in touch" />
-                <Link href="/services" className="btn-outline">
-                  Our services
-                </Link>
-              </div>
-            </div>
-          </div>
+    <ClosingStage>
+      <div className="shell relative py-32 text-center md:py-40">
+        <p className={`${s.mono} text-ink/55`}>Start a conversation</p>
+        <h2 id="cta-title" className={`${s.display} ${s.ctaTitle} mx-auto mt-8 max-w-[14ch]`} data-cine>
+          <Lines lines={lines} />
+        </h2>
+        <p className="mx-auto mt-8 max-w-[46ch] text-lg text-ink/65" data-cine="fade">
+          {lead}
+        </p>
+        <div className="mt-10 flex flex-wrap justify-center gap-3" data-cine="fade" style={vars({ "--d": 1 })}>
+          <Link href="/contact" className={`${s.btn} ${s.btnAccent} px-7! py-4! text-base!`}>
+            Talk to us <Arrow />
+          </Link>
+          <Link href="/services" className={`${s.btn} px-7! py-4! text-base!`}>
+            Our services
+          </Link>
         </div>
       </div>
-    </section>
+    </ClosingStage>
   );
 }

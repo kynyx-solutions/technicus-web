@@ -54,7 +54,7 @@ export default async function CareersPage() {
                         </span>
                       )}
                     </span>
-                    <span className="mt-2 block text-black/55">
+                    <span className="mt-2 block text-ink/55">
                       {role.team} · {role.location} · {role.type}
                     </span>
                   </span>
@@ -64,7 +64,7 @@ export default async function CareersPage() {
             ))}
           </ul>
         ) : (
-          <p className="lead max-w-2xl text-black/65" data-reveal>
+          <p className="lead max-w-2xl text-ink/65" data-reveal>
             We still want to hear from good people. Send us an open application below.
           </p>
         )}

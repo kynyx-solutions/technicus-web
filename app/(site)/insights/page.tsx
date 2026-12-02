@@ -30,7 +30,7 @@ export default async function InsightsPage() {
               // eslint-disable-next-line @next/next/no-img-element
               <img src={featured.coverImage} alt="" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
             ) : (
-              <Art kind="hexagon" tone="light" className="absolute inset-0 h-full w-full p-8" />
+              <Art kind="hexagon" tone="dark" className="absolute inset-0 h-full w-full p-8" />
             )}
           </span>
           <span className="block p-7 md:p-10">

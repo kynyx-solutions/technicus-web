@@ -85,8 +85,8 @@ export function Art({
   const id = useId().replace(/:/g, "");
   const dark = tone === "dark";
   const c = dark
-    ? { dot: "rgba(245,243,238,0.1)", panel: "#26241f", stroke: "rgba(245,243,238,0.28)", ink: "rgba(245,243,238,0.2)", accent: "#e8553a", soft: "rgba(245,243,238,0.08)", link: "rgba(245,243,238,0.3)" }
-      : { dot: "rgba(21,20,15,0.1)", panel: "#ffffff", stroke: "rgba(21,20,15,0.32)", ink: "rgba(21,20,15,0.15)", accent: "#d63a1e", soft: "rgba(21,20,15,0.06)", link: "rgba(21,20,15,0.32)" };
+    ? { dot: "rgba(243,243,250,0.09)", panel: "#14113a", stroke: "rgba(243,243,250,0.16)", ink: "rgba(243,243,250,0.16)", accent: "#12b4f2", soft: "rgba(18,180,242,0.12)", link: "rgba(18,180,242,0.45)" }
+      : { dot: "rgba(49,40,127,0.14)", panel: "#ffffff", stroke: "rgba(49,40,127,0.28)", ink: "rgba(49,40,127,0.16)", accent: "#de1e24", soft: "rgba(18,180,242,0.14)", link: "rgba(49,40,127,0.4)" };
   const { panels, links } = LAYOUTS[kind];
   const centre = (p: Panel) => [p.x + p.w / 2, p.y + p.h / 2];
 

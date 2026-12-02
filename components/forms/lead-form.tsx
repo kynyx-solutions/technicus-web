@@ -100,10 +100,10 @@ export function LeadForm({ type, services = [], defaults, tone = "light" }: Prop
   const value = (field: string) => state.values?.[field] ?? defaults?.[field] ?? (field === "timeZone" ? zone : "");
   const chosen = (field: string) => value(field).split(", ").filter(Boolean);
 
-  const pill = `inline-flex cursor-pointer items-center  border px-4 py-2.5 text-[0.95rem] leading-none font-medium transition-colors ${
+  const pill = `inline-flex cursor-pointer items-center rounded-full border px-4 py-2.5 text-[0.95rem] leading-none font-medium transition-colors ${
     dark
       ? "border-white/30 peer-checked:border-white peer-checked:bg-white peer-checked:text-navy hover:border-white"
-      : "border-line bg-white peer-checked:border-blue peer-checked:bg-blue peer-checked:text-white hover:border-blue"
+      : "border-line peer-checked:border-blue peer-checked:bg-blue peer-checked:text-paper hover:border-blue"
   } peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-indigo`;
 
   return (
@@ -164,7 +164,7 @@ export function LeadForm({ type, services = [], defaults, tone = "light" }: Prop
         };
         return (
           <div key={`${field.name}-${value(field.name)}`} className={field.half ? "" : "md:col-span-2"}>
-            <label htmlFor={fieldId} className={`block text-[0.95rem] ${dark ? "text-white/60" : "text-black/55"}`}>
+            <label htmlFor={fieldId} className={`block text-[0.95rem] ${dark ? "text-white/60" : "text-ink/55"}`}>
               {field.label}
               {field.required && <span className="text-[#d6336c]"> *</span>}
             </label>
@@ -185,7 +185,7 @@ export function LeadForm({ type, services = [], defaults, tone = "light" }: Prop
       })}
 
       <div className="md:col-span-2">
-        <label className={`flex items-start gap-3 text-[0.95rem] ${dark ? "text-white/70" : "text-black/65"}`}>
+        <label className={`flex items-start gap-3 text-[0.95rem] ${dark ? "text-white/70" : "text-ink/65"}`}>
           <input type="checkbox" name="consent" className="mt-1 h-4 w-4 accent-black" />
           <span>
             I agree that Technicus may store these details and use them to reply to me, as described in the{" "}

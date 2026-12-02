@@ -12,7 +12,10 @@ import { clamp, onScrollFrame } from "./scroll";
   tab is hidden. With reduced motion it draws a single still frame.
 */
 
-const ACCENT = new THREE.Color("#ff8a3d");
+// Brand colours from the Technicus logo: the light band and highlights in sky,
+// the signals that run along the links in red, the base points a cool white.
+const ACCENT = new THREE.Color("#12b4f2");
+const SIGNAL = new THREE.Color("#de1e24");
 
 const pointVertex = /* glsl */ `
   uniform float uTime;
@@ -39,6 +42,7 @@ const pointVertex = /* glsl */ `
 
 const pointFragment = /* glsl */ `
   uniform vec3 uAccent;
+  uniform vec3 uSignal;
   uniform float uFade;
   varying float vHi;
   varying float vDepth;
@@ -47,7 +51,8 @@ const pointFragment = /* glsl */ `
     float d = length(gl_PointCoord - 0.5);
     float a = smoothstep(0.5, 0.05, d);
     float warm = max(vHi, step(0.94, vRand));
-    vec3 col = mix(vec3(0.93, 0.92, 0.9), uAccent, warm);
+    vec3 lit = mix(uAccent, uSignal, step(0.985, vRand));
+    vec3 col = mix(vec3(0.9, 0.91, 1.0), lit, warm);
     gl_FragColor = vec4(col, a * (0.18 + 0.82 * vDepth) * (0.55 + 0.45 * warm) * uFade);
   }
 `;
@@ -79,6 +84,7 @@ const lineVertex = /* glsl */ `
 
 const lineFragment = /* glsl */ `
   uniform vec3 uAccent;
+  uniform vec3 uSignal;
   uniform float uFade;
   uniform float uTime;
   uniform float uScatter;
@@ -93,7 +99,8 @@ const lineFragment = /* glsl */ `
       pulse = smoothstep(0.16, 0.0, abs(vT - head));
     }
     float base = 0.07 + 0.11 * vDepth;
-    vec3 col = mix(vec3(0.9), uAccent, clamp(vHi + pulse, 0.0, 1.0));
+    vec3 col = mix(vec3(0.86, 0.88, 1.0), uAccent, clamp(vHi, 0.0, 1.0));
+    col = mix(col, uSignal, clamp(pulse, 0.0, 1.0));
     float a = (base + vHi * 0.32 + pulse * 0.85) * uFade * (1.0 - clamp(uScatter * 0.6, 0.0, 0.85));
     gl_FragColor = vec4(col, a);
   }
@@ -188,6 +195,7 @@ export function HeroScene() {
       uFade: { value: reduced ? 1 : 0 },
       uPixel: { value: dpr },
       uAccent: { value: ACCENT },
+      uSignal: { value: SIGNAL },
     };
 
     const pointGeo = new THREE.BufferGeometry();

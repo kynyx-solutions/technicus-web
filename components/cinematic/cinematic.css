@@ -2,22 +2,28 @@
   Plain global CSS (this project compiles *.css without CSS Modules), so
   every class is prefixed cine-.
 
-  Cinematic dark. Near-black stage, warm white type, one ember accent.
+  Cinematic dark, in the Technicus brand colours taken from the logo:
+  indigo #31287F (depth: glows, surfaces), sky #12B4F2 (the accent: links,
+  highlights, the network), red #DE1E24 (action: primary buttons, signals).
+  The stage is a near-black tinted with the brand indigo.
   Every hidden or pinned state is gated on html.js-motion (set before first
   paint only when motion is allowed), so without scripts or with reduced
   motion the page is a plain, complete document.
 */
 
 .cine-root {
-  --bg: #0a0a0c;
-  --bg-2: #111115;
-  --bg-3: #17171c;
-  --fg: #f3f1ec;
-  --muted: rgba(243, 241, 236, 0.64);
-  --faint: rgba(243, 241, 236, 0.4);
-  --line: rgba(243, 241, 236, 0.1);
-  --accent: #ff8a3d;
-  --accent-soft: rgba(255, 138, 61, 0.14);
+  --bg: #07061a;
+  --bg-2: #0d0b26;
+  --bg-3: #14113a;
+  --fg: #f3f3fa;
+  --muted: rgba(243, 243, 250, 0.66);
+  --faint: rgba(243, 243, 250, 0.42);
+  --line: rgba(243, 243, 250, 0.1);
+  --accent: #12b4f2;
+  --accent-soft: rgba(18, 180, 242, 0.14);
+  --action: #de1e24;
+  --action-hover: #f0353a;
+  --indigo: #31287f;
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
   --gutter: clamp(16px, 4vw, 56px);
 
@@ -29,7 +35,7 @@
 }
 .cine-root ::selection {
   background: var(--accent);
-  color: #160a02;
+  color: #04121a;
 }
 .cine-root :focus-visible {
   outline: 2px solid var(--accent);
@@ -69,7 +75,7 @@
   border-bottom: 1px solid transparent;
 }
 .cine-header[data-solid="true"] {
-  background: rgba(10, 10, 12, 0.72);
+  background: rgba(7, 6, 26, 0.72);
   backdrop-filter: blur(14px) saturate(140%);
   -webkit-backdrop-filter: blur(14px) saturate(140%);
   border-color: var(--line);
@@ -86,13 +92,14 @@
   align-items: center;
   gap: 0.5rem;
 }
-.cine-wordmark::before {
-  content: "";
-  width: 0.55rem;
-  height: 0.55rem;
-  border-radius: 50%;
-  background: var(--accent);
-  box-shadow: 0 0 18px 2px rgba(255, 138, 61, 0.6);
+.cine-wordmark img {
+  height: 2.1rem;
+  width: auto;
+  flex: none;
+  transition: transform 0.6s var(--ease);
+}
+.cine-wordmark:hover img {
+  transform: rotate(-4deg) scale(1.04);
 }
 .cine-navLink {
   position: relative;
@@ -128,7 +135,7 @@
   align-items: center;
   gap: 0.6rem;
   border-radius: 999px;
-  border: 1px solid rgba(243, 241, 236, 0.28);
+  border: 1px solid rgba(243, 243, 250, 0.28);
   padding: 0.7rem 1.25rem;
   font-size: 0.92rem;
   font-weight: 500;
@@ -148,16 +155,21 @@
   transition: transform 0.55s var(--ease);
 }
 .cine-btn:hover {
-  color: #0a0a0c;
+  color: #07061a;
   border-color: var(--fg);
 }
 .cine-btn:hover::before {
   transform: none;
 }
+/* The primary action, in brand red. Its fill rises in white on hover. */
 .cine-btnAccent {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: #160a02;
+  background: var(--action);
+  border-color: var(--action);
+  color: #fff;
+  box-shadow: 0 10px 30px -12px rgba(222, 30, 36, 0.7);
+}
+.cine-btnAccent:hover {
+  border-color: #fff;
 }
 .cine-btn svg {
   transition: transform 0.5s var(--ease);
@@ -171,7 +183,7 @@
   position: fixed;
   inset: 0;
   z-index: 49;
-  background: rgba(10, 10, 12, 0.97);
+  background: rgba(7, 6, 26, 0.97);
   padding: 96px var(--gutter) 40px;
   display: flex;
   flex-direction: column;
@@ -206,12 +218,15 @@
   inset: 0;
   pointer-events: none;
   background:
-    radial-gradient(40% 50% at 72% 46%, rgba(255, 138, 61, 0.13), transparent 70%),
-    radial-gradient(60% 60% at 70% 50%, rgba(255, 255, 255, 0.04), transparent 70%);
+    radial-gradient(40% 50% at 72% 46%, rgba(18, 180, 242, 0.12), transparent 70%),
+    radial-gradient(55% 65% at 78% 60%, rgba(49, 40, 127, 0.55), transparent 72%),
+    radial-gradient(30% 30% at 64% 30%, rgba(222, 30, 36, 0.07), transparent 70%);
 }
 @media (max-width: 900px) {
   .cine-heroGlow {
-    background: radial-gradient(70% 45% at 50% 34%, rgba(255, 138, 61, 0.14), transparent 70%);
+    background:
+      radial-gradient(70% 45% at 50% 34%, rgba(18, 180, 242, 0.13), transparent 70%),
+      radial-gradient(90% 55% at 50% 40%, rgba(49, 40, 127, 0.5), transparent 75%);
   }
 }
 .cine-heroVignette {
@@ -219,14 +234,14 @@
   inset: 0;
   pointer-events: none;
   background:
-    linear-gradient(to bottom, rgba(10, 10, 12, 0.6), transparent 22%),
-    linear-gradient(to top, var(--bg) 2%, rgba(10, 10, 12, 0.55) 34%, transparent 62%);
+    linear-gradient(to bottom, rgba(7, 6, 26, 0.6), transparent 22%),
+    linear-gradient(to top, var(--bg) 2%, rgba(7, 6, 26, 0.55) 34%, transparent 62%);
 }
 @media (max-width: 900px) {
   .cine-heroVignette {
     background:
-      linear-gradient(to bottom, rgba(10, 10, 12, 0.5), transparent 20%),
-      linear-gradient(to top, var(--bg) 6%, rgba(10, 10, 12, 0.85) 45%, transparent 72%);
+      linear-gradient(to bottom, rgba(7, 6, 26, 0.5), transparent 20%),
+      linear-gradient(to top, var(--bg) 6%, rgba(7, 6, 26, 0.85) 45%, transparent 72%);
   }
 }
 .cine-heroContent {
@@ -249,7 +264,7 @@
   display: block;
 }
 .cine-dot {
-  color: var(--accent);
+  color: var(--action);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -596,7 +611,7 @@ html.js-motion .cine-statementStage {
   border-radius: inherit;
   padding: 1px;
   background:
-    radial-gradient(420px circle at var(--mx) var(--my), rgba(255, 138, 61, 0.9), transparent 45%),
+    radial-gradient(420px circle at var(--mx) var(--my), rgba(18, 180, 242, 0.9), transparent 45%),
     linear-gradient(var(--line), var(--line));
   -webkit-mask:
     linear-gradient(#000 0 0) content-box,
@@ -613,7 +628,7 @@ html.js-motion .cine-statementStage {
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: radial-gradient(560px circle at var(--mx) var(--my), rgba(255, 138, 61, 0.1), transparent 55%);
+  background: radial-gradient(560px circle at var(--mx) var(--my), rgba(18, 180, 242, 0.1), transparent 55%);
   opacity: 0;
   transition: opacity 0.5s ease;
 }
@@ -632,7 +647,7 @@ html.js-motion .cine-statementStage {
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background-image: radial-gradient(rgba(243, 241, 236, 0.16) 1px, transparent 1.2px);
+  background-image: radial-gradient(rgba(243, 243, 250, 0.16) 1px, transparent 1.2px);
   background-size: 22px 22px;
   -webkit-mask-image: radial-gradient(70% 60% at var(--ax, 80%) var(--ay, 10%), #000, transparent 70%);
   mask-image: radial-gradient(70% 60% at var(--ax, 80%) var(--ay, 10%), #000, transparent 70%);
@@ -653,7 +668,7 @@ html.js-motion .cine-statementStage {
   left: calc(var(--ax, 80%) - 35%);
   top: calc(var(--ay, 10%) - 35%);
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 138, 61, 0.22), transparent 65%);
+  background: radial-gradient(circle, rgba(18, 180, 242, 0.22), transparent 65%);
   filter: blur(10px);
   transition: transform 1.2s var(--ease);
   pointer-events: none;
@@ -679,7 +694,7 @@ html.js-motion .cine-statementStage {
   width: 48px;
   height: 48px;
   border-radius: 50%;
-  border: 1px solid rgba(243, 241, 236, 0.25);
+  border: 1px solid rgba(243, 243, 250, 0.25);
   overflow: hidden;
   position: relative;
   transition:
@@ -693,7 +708,7 @@ html.js-motion .cine-statementStage {
 .cine-card:hover .cine-arrowDisc {
   background: var(--accent);
   border-color: var(--accent);
-  color: #160a02;
+  color: #04121a;
 }
 .cine-card:hover .cine-arrowDisc svg {
   transform: rotate(-45deg);
@@ -811,7 +826,7 @@ html.js-motion .cine-statementStage {
   aspect-ratio: 1;
   transform: translate(-50%, calc(88% - var(--cp) * 16%));
   border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(255, 138, 61, 0.35), rgba(255, 138, 61, 0.08) 60%, transparent 100%);
+  background: radial-gradient(closest-side, rgba(18, 180, 242, 0.32), rgba(49, 40, 127, 0.55) 45%, rgba(49, 40, 127, 0.12) 70%, transparent 100%);
   opacity: calc(0.3 + var(--cp) * 0.7);
   pointer-events: none;
 }

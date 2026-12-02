@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { ArrowRight, Menu, X } from "lucide-react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import s from "./styles";
@@ -15,13 +16,15 @@ const nav = [
   { href: "/about", label: "About" },
 ];
 
-/** Page-wide effects: entry reveals, card spotlights, dark overscroll. */
+/** Page-wide effects: entry reveals, card spotlights, dark overscroll.
+ *  Re-scans on every page change, because it lives in the shared site chrome. */
 export function CinematicMotion() {
+  const pathname = usePathname();
   useEffect(() => {
     (window as Window & { __motionReady?: boolean }).__motionReady = true;
     const html = document.documentElement;
     const prevBg = html.style.background;
-    html.style.background = "#0a0a0c";
+    html.style.background = "#07061a";
 
     const io = new IntersectionObserver(
       (entries) => {
@@ -51,7 +54,7 @@ export function CinematicMotion() {
       document.removeEventListener("pointermove", onMove);
       html.style.background = prevBg;
     };
-  }, []);
+  }, [pathname]);
   return null;
 }
 
@@ -230,12 +233,13 @@ export function PracticeStage({ practices, intro }: { practices: Practice[]; int
 function Orbit() {
   return (
     <svg className={s.orbit} viewBox="0 0 400 400" aria-hidden>
-      <circle cx="200" cy="200" r="199" fill="none" stroke="rgba(243,241,236,0.08)" />
-      <circle cx="200" cy="200" r="150" fill="none" stroke="rgba(243,241,236,0.06)" strokeDasharray="2 6" />
-      <circle cx="200" cy="200" r="100" fill="none" stroke="rgba(243,241,236,0.05)" />
-      <circle cx="200" cy="1" r="3" fill="#ff8a3d" />
-      <circle cx="200" cy="1" r="12" fill="#ff8a3d" opacity="0.15" />
-      <circle cx="350" cy="200" r="2" fill="rgba(243,241,236,0.6)" />
+      <circle cx="200" cy="200" r="199" fill="none" stroke="rgba(243,243,250,0.08)" />
+      <circle cx="200" cy="200" r="150" fill="none" stroke="rgba(243,243,250,0.06)" strokeDasharray="2 6" />
+      <circle cx="200" cy="200" r="100" fill="none" stroke="rgba(243,243,250,0.05)" />
+      <circle cx="200" cy="1" r="3" fill="#12b4f2" />
+      <circle cx="200" cy="1" r="12" fill="#12b4f2" opacity="0.18" />
+      <circle cx="50" cy="200" r="2.5" fill="#de1e24" />
+      <circle cx="350" cy="200" r="2" fill="rgba(243,243,250,0.6)" />
     </svg>
   );
 }

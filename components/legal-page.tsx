@@ -30,7 +30,7 @@ export function LegalPage({ slug }: { slug: string }) {
               <section key={s.heading} id={anchor(s.heading)} className="scroll-mt-28 space-y-4">
                 <h2 className="text-[1.6rem] leading-tight font-medium tracking-[-0.01em]">{s.heading}</h2>
                 {s.paragraphs.map((p) => (
-                  <p key={p} className="text-black/75">
+                  <p key={p} className="text-ink/75">
                     {p}
                   </p>
                 ))}

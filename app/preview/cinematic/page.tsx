@@ -5,10 +5,10 @@ import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { pillars } from "@/content/services";
 import { industries, site } from "@/content/site";
 import { getContactInfo, getProjects } from "@/lib/cms";
-import { HeroScene } from "@/components/preview/cinematic/scene";
-import { CinematicHeader, CinematicMotion, ClosingCall, PracticeStage, Statement, WorkRail } from "@/components/preview/cinematic/client";
-import { Lines, vars } from "@/components/preview/cinematic/parts";
-import s from "@/components/preview/cinematic/styles";
+import { HeroScene } from "@/components/cinematic/scene";
+import { CinematicHeader, CinematicMotion, ClosingCall, PracticeStage, Statement, WorkRail } from "@/components/cinematic/client";
+import { Lines, vars } from "@/components/cinematic/parts";
+import s from "@/components/cinematic/styles";
 
 const display = Instrument_Sans({ subsets: ["latin"], variable: "--font-cine", display: "swap", weight: ["400", "500", "600"] });
 

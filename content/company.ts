@@ -48,8 +48,8 @@ export const clientNames: string[] = [];
 export const quotes: { text: string; name: string; role: string; company: string }[] = [];
 
 export const positioning = {
-  statement: "We design, build and run the software your business depends on",
-  lead: "Technicus is a technology consultancy. One team takes you from the first decision to a system in production, and stays to keep it running well.",
+  statement: "The software your business runs on.",
+  lead: "Technicus designs, builds and runs digital products for companies in India and around the world, from the first strategy decision to the systems that keep them working.",
 };
 
 export const method = [

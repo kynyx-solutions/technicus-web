@@ -1,32 +1,40 @@
 @import "tailwindcss";
 
 /*
-  Visual direction: editorial corporate.
+  Visual direction: cinematic dark, in the Technicus brand colours.
 
-  Warm paper and white, a warm near-black ink, and one signal colour
-  (vermilion) used sparingly: a mark, a rule, a hover. Headlines are set in a
-  serif (Newsreader) at large sizes with tight tracking; everything else is a
-  quiet grotesk (Geist). Square corners and hairline rules instead of shadows
-  and rounded cards. Motion is short and purposeful: words rise out of a mask,
-  rules draw across, cards fill with ink.
+  The palette comes from the logo:
+    indigo #31287F  depth: glows, raised surfaces, the closing horizon
+    sky    #12B4F2  the accent: links, highlights, active states, the network
+    red    #DE1E24  action: primary buttons, signals, emphasis marks
+  The stage is a near-black tinted with the brand indigo, type is a cool
+  white, and headlines are set in Instrument Sans at large sizes with tight
+  tracking. The cinematic components (components/cinematic) carry the same
+  values as CSS variables on .cine-root.
 
   Token names are kept from earlier versions so existing markup follows the
-  new palette: "blue" is the signal colour, "navy" is the dark ink used for
-  dark bands, "mist" is paper.
+  theme: "ink" is the foreground, "paper" the page, "mist" and "sky" raised
+  surfaces, "blue" the accent (brand sky), "navy" a deep indigo band.
 */
 @theme {
   --color-white: #ffffff;
   --color-black: #000000;
-  --color-ink: #15140f;
-  --color-paper: #f5f3ee;
-  --color-navy: #161512;
-  --color-navy-2: #26241f;
-  --color-blue: #d63a1e;
-  --color-blue-dark: #b42e16;
-  --color-sky: #efebe3;
-  --color-mist: #f5f3ee;
-  --color-muted: #6c685f;
-  --color-line: #e2ddd3;
+  --color-ink: #f3f3fa;
+  --color-paper: #07061a;
+  --color-mist: #0d0b26;
+  --color-sky: #14113a;
+  --color-line: #262350;
+  --color-muted: #a9a7c9;
+  --color-blue: #12b4f2;
+  --color-blue-dark: #0e9fd8;
+  --color-navy: #110e33;
+  --color-navy-2: #1b1652;
+
+  /* Brand colours, by name. */
+  --color-brand-indigo: #31287f;
+  --color-brand-sky: #12b4f2;
+  --color-brand-red: #de1e24;
+  --color-brand-red-light: #f0353a;
 
   /* Used by the admin dashboard. */
   --color-coal: #1b1b1b;
@@ -38,8 +46,8 @@
   --color-indigo-deep: #23243f;
 
   --font-sans: var(--font-geist), system-ui, sans-serif;
-  --font-heading: var(--font-serif), Georgia, serif;
-  --font-serif: var(--font-newsreader), Georgia, serif;
+  --font-heading: var(--font-cine), var(--font-geist), system-ui, sans-serif;
+  --font-serif: var(--font-cine), var(--font-geist), system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
@@ -47,13 +55,14 @@
   --ease-spring: linear(0, 0.097, 0.282, 0.466, 0.619, 0.736, 0.821, 0.881, 0.921, 0.949, 0.967, 0.979, 0.986, 0.991, 0.995, 0.997, 0.998, 0.999, 1);
 
   --shadow-rest: none;
-  --shadow-raised: 0 1px 0 rgba(21, 20, 15, 0.06);
-  --shadow-float: 0 24px 48px -24px rgba(21, 20, 15, 0.25);
+  --shadow-raised: 0 24px 60px -30px rgba(18, 180, 242, 0.35);
+  --shadow-float: 0 30px 80px -30px rgba(0, 0, 0, 0.7);
 }
 
 html {
-  background: var(--color-white);
+  background: var(--color-paper);
   color: var(--color-ink);
+  color-scheme: dark;
   interpolate-size: allow-keywords;
 }
 
@@ -76,7 +85,6 @@ body {
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   font-optical-sizing: auto;
-  font-feature-settings: "ss01", "cv11";
 }
 
 @media (min-width: 768px) {
@@ -86,8 +94,8 @@ body {
 }
 
 ::selection {
-  background: var(--color-ink);
-  color: var(--color-paper);
+  background: var(--color-blue);
+  color: #04121a;
 }
 
 :focus-visible {
@@ -98,77 +106,97 @@ body {
 /* ---------- Layout and type ---------- */
 
 @utility shell {
-  @apply mx-auto w-full max-w-[1320px] px-5 md:px-10;
+  @apply mx-auto w-full max-w-[1480px] px-[clamp(16px,4vw,56px)];
 }
 @utility inner {
-  @apply mx-auto w-full max-w-[1320px] px-5 md:px-10;
+  @apply mx-auto w-full max-w-[1480px] px-[clamp(16px,4vw,56px)];
 }
-/* Serif headlines: tracking tightens and leading closes as they grow. */
+/* Headlines: tracking tightens and leading closes as they grow. */
 @utility display {
-  @apply font-serif text-[clamp(2.9rem,7vw,6.4rem)] leading-[0.96] font-normal tracking-[-0.035em] text-balance;
+  @apply font-heading text-[clamp(2.8rem,7vw,6.6rem)] leading-[0.94] font-medium tracking-[-0.045em] text-balance;
 }
 @utility display-sm {
-  @apply font-serif text-[clamp(2.6rem,5.2vw,4.75rem)] leading-[1] font-normal tracking-[-0.03em] text-balance;
+  @apply font-heading text-[clamp(2.5rem,5.4vw,5rem)] leading-[0.98] font-medium tracking-[-0.042em] text-balance;
 }
 @utility h2 {
-  @apply font-serif text-[clamp(2.1rem,3.9vw,3.5rem)] leading-[1.02] font-normal tracking-[-0.028em] text-balance;
+  @apply font-heading text-[clamp(2.1rem,4.4vw,4.2rem)] leading-[1] font-medium tracking-[-0.04em] text-balance;
 }
 @utility h3 {
-  @apply font-sans text-[1.14rem] leading-[1.3] font-medium tracking-[-0.015em] md:text-[1.2rem];
+  @apply font-heading text-[1.25rem] leading-[1.25] font-medium tracking-[-0.025em] md:text-[1.4rem];
 }
 @utility lead {
-  @apply text-[1.1rem] leading-[1.55] tracking-[-0.01em] md:text-[1.25rem];
+  @apply text-[1.1rem] leading-[1.6] tracking-[-0.01em] md:text-[1.25rem];
 }
-/* Small caps-style label, with a vermilion square in front of it. */
+/* Small uppercase label in mono, opened with a sky dot. */
 @utility label {
-  @apply inline-flex items-center gap-2.5 font-sans text-[0.72rem] font-medium tracking-[0.16em] uppercase;
+  @apply inline-flex items-center gap-2.5 font-mono text-[0.72rem] font-normal tracking-[0.16em] uppercase;
   &::before {
     content: "";
     width: 6px;
     height: 6px;
+    border-radius: 999px;
     background: var(--color-blue);
+    box-shadow: 0 0 12px 1px rgba(18, 180, 242, 0.6);
     flex: none;
   }
 }
 @utility label-plain {
-  @apply font-sans text-[0.72rem] font-medium tracking-[0.16em] uppercase;
+  @apply font-mono text-[0.72rem] font-normal tracking-[0.16em] uppercase;
 }
 
 /* ---------- Buttons ---------- */
 
-/* Square buttons. On hover the signal colour wipes in from the left. */
+/* Pill buttons. A fill rises from below on hover; they give way on press. */
 @utility btn {
-  @apply inline-flex h-12 items-center justify-center gap-3 px-6 text-[0.93rem] leading-none font-medium tracking-[-0.005em] select-none;
-  background-repeat: no-repeat;
-  background-size: 0% 100%;
+  @apply relative isolate inline-flex h-12 items-center justify-center gap-2.5 overflow-hidden rounded-full px-6 text-[0.93rem] leading-none font-medium tracking-[-0.005em] select-none;
   transition:
-    background-size 0.55s var(--ease-out-expo),
-    color 0.3s ease,
-    border-color 0.3s ease,
+    color 0.45s var(--ease-out-expo),
+    border-color 0.45s var(--ease-out-expo),
     transform 0.4s var(--ease-spring);
-  &:hover {
-    background-size: 100% 100%;
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    transform: translateY(101%);
+    transition: transform 0.55s var(--ease-out-expo);
+  }
+  &:hover::before {
+    transform: none;
   }
   &:active {
-    transform: scale(0.98);
-    transition-duration: 0.55s, 0.3s, 0.3s, 0.08s;
+    transform: scale(0.97);
+    transition-duration: 0.45s, 0.45s, 0.08s;
+  }
+  & svg {
+    transition: transform 0.5s var(--ease-out-expo);
+  }
+  &:hover svg {
+    transform: translateX(3px);
   }
 }
+/* The primary action: brand red, the fill rises in white. */
 @utility btn-dark {
-  @apply btn bg-ink text-paper;
-  background-image: linear-gradient(var(--color-blue), var(--color-blue));
+  @apply btn border border-brand-red bg-brand-red text-white shadow-[0_10px_30px_-12px_rgba(222,30,36,0.7)] hover:border-white hover:text-paper;
+  &::before {
+    background: #fff;
+  }
 }
 @utility btn-light {
-  @apply btn bg-paper text-ink hover:text-white;
-  background-image: linear-gradient(var(--color-blue), var(--color-blue));
+  @apply btn border border-white bg-white text-paper hover:text-white;
+  &::before {
+    background: var(--color-brand-red);
+  }
 }
 @utility btn-outline {
   @apply btn border border-ink/25 text-ink hover:border-ink hover:text-paper;
-  background-image: linear-gradient(var(--color-ink), var(--color-ink));
+  &::before {
+    background: var(--color-ink);
+  }
 }
 @utility btn-outline-light {
-  @apply btn border border-paper/30 text-paper hover:border-paper hover:text-ink;
-  background-image: linear-gradient(var(--color-paper), var(--color-paper));
+  @apply btn-outline;
 }
 
 /* Underline that draws in from the left on hover. */
@@ -187,115 +215,121 @@ body {
 
 /* ---------- Surfaces ---------- */
 
-/* A resting surface: white, a hairline edge, square corners. */
+/* A resting surface: raised dark, hairline edge, soft corners. */
 @utility card {
-  @apply border border-line bg-white;
+  @apply rounded-2xl border border-line bg-mist;
 }
 
 /*
-  A surface people can press. On hover a vermilion rule draws across its top
-  edge and the surface warms to paper; it gives way slightly under a press.
+  A surface people can press. Its hairline edge brightens in sky where the
+  pointer is (page motion sets --mx and --my), a soft glow follows inside,
+  it lifts slightly on hover and gives way under a press.
 */
 @utility card-press {
-  @apply relative border border-line bg-white;
+  @apply relative isolate overflow-hidden rounded-2xl bg-mist;
+  --mx: 50%;
+  --my: 0%;
   transition:
-    background-color 0.4s ease,
-    transform 0.4s var(--ease-spring);
+    transform 0.7s var(--ease-spring),
+    background-color 0.5s ease;
   &::before {
     content: "";
     position: absolute;
-    top: -1px;
-    left: -1px;
-    right: -1px;
-    height: 2px;
+    inset: 0;
     z-index: 2;
-    background: var(--color-blue);
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform 0.6s var(--ease-out-expo);
+    border-radius: inherit;
+    padding: 1px;
+    background:
+      radial-gradient(380px circle at var(--mx) var(--my), rgba(18, 180, 242, 0.85), transparent 45%),
+      linear-gradient(var(--color-line), var(--color-line));
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+      linear-gradient(#000 0 0) content-box exclude,
+      linear-gradient(#000 0 0);
+    opacity: 0.55;
+    transition: opacity 0.4s ease;
     pointer-events: none;
   }
-  @media (hover: hover) {
-    &:hover {
-      background-color: var(--color-paper);
-    }
-    &:hover::before {
-      transform: scaleX(1);
-    }
-  }
-  &:focus-visible::before {
-    transform: scaleX(1);
-  }
-  &:active {
-    transform: scale(0.992);
-    transition-duration: 0.4s, 0.08s;
-  }
-}
-
-/*
-  The service card: on hover, ink rises from the bottom edge and fills it;
-  its text turns to paper (the markup uses group-hover for colours).
-*/
-@utility card-fill {
-  @apply relative isolate overflow-hidden bg-white;
   &::after {
     content: "";
     position: absolute;
     inset: 0;
     z-index: -1;
-    background: var(--color-ink);
-    clip-path: inset(100% 0 0 0);
-    transition: clip-path 0.7s var(--ease-out-expo);
+    border-radius: inherit;
+    background: radial-gradient(520px circle at var(--mx) var(--my), rgba(49, 40, 127, 0.55), transparent 55%);
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    pointer-events: none;
   }
   @media (hover: hover) {
+    &:hover {
+      transform: translateY(-4px);
+      background-color: var(--color-sky);
+    }
+    &:hover::before {
+      opacity: 1;
+    }
     &:hover::after {
-      clip-path: inset(0 0 0 0);
+      opacity: 1;
     }
   }
-  &:focus-within::after {
-    clip-path: inset(0 0 0 0);
+  &:focus-visible::before {
+    opacity: 1;
+  }
+  &:active {
+    transform: translateY(-1px) scale(0.985);
+    transition-duration: 0.1s, 0.5s;
   }
 }
 
-/* A hairline grid: children sit on a 1px gap over the line colour, so
-   neighbouring cells share one rule. */
+/* Kept for older markup: behaves like card-press. */
+@utility card-fill {
+  @apply card-press;
+}
+
+/* A hairline grid: children sit on a 1px gap over the line colour. */
 @utility ruled {
-  @apply gap-px border border-line bg-line;
+  @apply gap-px overflow-hidden rounded-2xl border border-line bg-line;
 }
 
 @utility material {
-  background-color: color-mix(in srgb, var(--color-paper) 92%, transparent);
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
+  background-color: rgba(7, 6, 26, 0.72);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  backdrop-filter: blur(14px) saturate(140%);
 }
 @utility material-thick {
-  background-color: var(--color-paper);
+  background-color: rgba(13, 11, 38, 0.97);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  backdrop-filter: blur(20px) saturate(140%);
 }
 
 @utility panel {
   @apply relative;
 }
 @utility field {
-  @apply w-full border border-current/20 bg-transparent px-4 py-3 text-base outline-none transition-[border-color] duration-200 placeholder:text-current/40 focus:border-current;
+  @apply w-full rounded-xl border border-current/20 bg-white/[0.03] px-4 py-3 text-base outline-none transition-[border-color,box-shadow] duration-200 placeholder:text-current/40 focus:border-blue focus:shadow-[0_0_0_4px_rgba(18,180,242,0.15)];
 }
 @utility grid-pattern {
-  background-image: radial-gradient(rgba(21, 20, 15, 0.14) 1px, transparent 1px);
-  background-size: 22px 22px;
+  background-image: radial-gradient(rgba(243, 243, 250, 0.1) 1px, transparent 1px);
+  background-size: 24px 24px;
 }
 @utility grid-pattern-dark {
-  background-image: radial-gradient(rgba(245, 243, 238, 0.12) 1px, transparent 1px);
-  background-size: 22px 22px;
+  background-image: radial-gradient(rgba(243, 243, 250, 0.1) 1px, transparent 1px);
+  background-size: 24px 24px;
 }
 
 /* ---------- Motion ---------- */
 
-/* Hero words rise out of a mask, one after another. */
+/* Headline words rise out of a mask, one after another. */
 .mask-word {
   display: inline-block;
   overflow: hidden;
   vertical-align: top;
-  padding-bottom: 0.08em;
-  margin-bottom: -0.08em;
+  padding-bottom: 0.1em;
+  margin-bottom: -0.1em;
 }
 .mask-word > span {
   display: inline-block;
@@ -317,7 +351,6 @@ body {
     transform: translateY(14px);
   }
 }
-/* A rule that draws itself across, left to right. */
 .rule-draw {
   transform-origin: left;
   animation: rule-draw 1.4s var(--ease-out-expo) both;
@@ -328,12 +361,21 @@ body {
     transform: scaleX(0);
   }
 }
+/* Slow turn for decorative rings behind inner-page heroes. */
+@keyframes slow-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.slow-turn {
+  animation: slow-turn 90s linear infinite;
+}
 
 /* Blocks rise as they come into view, only when scripts run and motion is
    allowed, so the page is complete without JavaScript. */
 html.js-motion [data-reveal] {
   opacity: 0;
-  transform: translateY(20px);
+  transform: translateY(24px);
   transition:
     opacity 0.8s ease,
     transform 1s var(--ease-out-expo);
@@ -346,11 +388,13 @@ html.js-motion [data-reveal].is-in {
 @keyframes materialize {
   from {
     opacity: 0;
-    transform: translateY(-4px);
+    transform: translateY(-6px) scale(0.99);
+    filter: blur(6px);
   }
 }
 @utility materialize {
-  animation: materialize 0.35s var(--ease-out-expo) both;
+  transform-origin: top center;
+  animation: materialize 0.45s var(--ease-out-expo) both;
 }
 
 details::details-content {
@@ -373,6 +417,7 @@ details[open]::details-content {
     scroll-behavior: auto !important;
   }
   [class*="btn"]:active,
+  [class*="card-press"]:hover,
   [class*="card-press"]:active {
     transform: none !important;
   }
@@ -382,8 +427,9 @@ details[open]::details-content {
 }
 
 @media (prefers-reduced-transparency: reduce) {
-  .material {
-    background-color: var(--color-paper);
+  .material,
+  .material-thick {
+    background-color: var(--color-mist);
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }
@@ -403,11 +449,11 @@ details[open]::details-content {
 }
 .article-body h2 {
   padding-top: 2rem;
-  font-family: var(--font-serif);
+  font-family: var(--font-heading);
   font-size: 2rem;
   line-height: 1.1;
-  font-weight: 400;
-  letter-spacing: -0.02em;
+  font-weight: 500;
+  letter-spacing: -0.03em;
 }
 .article-body h3,
 .article-body h4 {
@@ -447,20 +493,21 @@ details[open]::details-content {
   line-height: 1.4;
 }
 .article-body img {
-  border-radius: 0;
+  border-radius: 16px;
 }
 .article-body code {
   border-radius: 6px;
-  background: var(--color-smoke);
+  background: var(--color-sky);
   padding: 0.1em 0.35em;
   font-size: 0.9em;
 }
 .article-body pre {
   overflow-x: auto;
-  border-radius: 0;
-  background: var(--color-coal);
+  border-radius: 14px;
+  background: var(--color-mist);
+  border: 1px solid var(--color-line);
   padding: 1.25rem;
-  color: var(--color-white);
+  color: var(--color-ink);
 }
 .article-body pre code {
   background: none;

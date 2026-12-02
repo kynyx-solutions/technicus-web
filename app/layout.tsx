@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Newsreader } from "next/font/google";
+import { Geist, Geist_Mono, Instrument_Sans } from "next/font/google";
 import { site } from "@/content/site";
 import { getSeoSettings } from "@/lib/cms";
 import "./globals.css";
 
-// Newsreader (serif) for headlines, Geist for text, Geist Mono for code.
+// Instrument Sans for headlines, Geist for text, Geist Mono for labels.
 // Self-hosted by Next.js.
 // The brand phase may replace them.
 const geist = Geist({ variable: "--font-geist", subsets: ["latin"], display: "swap" });
-const newsreader = Newsreader({ variable: "--font-newsreader", subsets: ["latin"], display: "swap", style: ["normal", "italic"], axes: ["opsz"] });
+const display = Instrument_Sans({ variable: "--font-cine", subsets: ["latin"], display: "swap", weight: ["400", "500", "600"] });
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"], display: "swap", weight: ["400", "500"] });
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -35,7 +35,7 @@ const motionFlag = `(function(){try{if(matchMedia('(prefers-reduced-motion: redu
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${geist.variable} ${geistMono.variable} ${newsreader.variable} h-full`} suppressHydrationWarning>
+    <html lang="en" className={`${geist.variable} ${geistMono.variable} ${display.variable} h-full`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: motionFlag }} />
       </head>

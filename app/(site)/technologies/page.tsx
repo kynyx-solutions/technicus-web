@@ -26,9 +26,9 @@ export default function TechnologiesPage() {
         title="Our technology stack by area"
         lead="These are the languages, frameworks and platforms our teams use most. We are not tied to any vendor: we recommend a stack based on your situation, the people who will maintain the system, how it needs to grow and what it costs to run each month."
       >
-        <ul className="border-t border-black/15">
+        <ul className="border-t border-line">
           {technologies.map((group) => (
-            <li key={group.group} className="grid gap-6 border-b border-black/15 py-10 md:grid-cols-12" data-reveal>
+            <li key={group.group} className="grid gap-6 border-b border-line py-10 md:grid-cols-12" data-reveal>
               <h2 className="h3 md:col-span-4">{group.group}</h2>
               <ul className="flex flex-wrap gap-2.5 md:col-span-8">
                 {group.items.map((item) => (

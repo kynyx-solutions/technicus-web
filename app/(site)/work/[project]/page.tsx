@@ -83,7 +83,7 @@ export default async function CaseStudyPage({ params }: Props) {
         <dl className="grid gap-8 sm:grid-cols-2 lg:grid-cols-5">
           {facts.map((f) => (
             <div key={f.label} data-reveal>
-              <dt className="label mb-2 text-black/50">{f.label}</dt>
+              <dt className="label mb-2 text-ink/50">{f.label}</dt>
               <dd className="text-lg">{f.value}</dd>
             </div>
           ))}
@@ -93,7 +93,7 @@ export default async function CaseStudyPage({ params }: Props) {
             const pillar = getPillar(slug);
             return pillar ? (
               <li key={slug}>
-                <Link href={`/services/${slug}`} className="inline-flex border border-ink/20 px-4 py-2 text-[0.95rem] transition-colors hover:border-ink hover:bg-ink hover:text-paper">
+                <Link href={`/services/${slug}`} className="inline-flex rounded-full border border-ink/20 px-4 py-2 text-[0.95rem] transition-colors hover:border-ink hover:bg-ink hover:text-paper">
                   {pillar.name}
                 </Link>
               </li>
@@ -113,11 +113,11 @@ export default async function CaseStudyPage({ params }: Props) {
 
       {involved.length > 0 && (
         <Section tone="grey" title={pageSeo[`/work/${project.slug}`]?.heading ?? "What went into the project"}>
-          <p className="lead mb-6 max-w-3xl text-black/70" data-reveal>
+          <p className="lead mb-6 max-w-3xl text-ink/70" data-reveal>
             The services behind this project, and what each of them covers at Technicus. Follow the links below to see each service in full, with the work it includes.
           </p>
           {industryLead && (
-            <p className="mb-12 max-w-3xl text-black/65" data-reveal>
+            <p className="mb-12 max-w-3xl text-ink/65" data-reveal>
               {industryLead}
             </p>
           )}
@@ -139,7 +139,7 @@ export default async function CaseStudyPage({ params }: Props) {
           <ul className="grid gap-10 md:grid-cols-3">
             {project.outcomes.map((o) => (
               <li key={o.label} data-reveal>
-                <p className="font-serif text-[3.2rem] leading-none tracking-[-0.04em] text-paper">{o.value}</p>
+                <p className="font-heading text-[3.2rem] leading-none font-medium tracking-[-0.045em] text-ink">{o.value}</p>
                 <p className="mt-3 text-white/70">{o.label}</p>
               </li>
             ))}
